@@ -81,6 +81,24 @@ func addAvailableFieldsSheet(f *excelize.File, fields []fieldRef) {
 	f.SetColWidth(refSheet, "C", "C", 60)
 }
 
+// addDefaultLayoutFieldsSheet documents a default layout's placeholders: the
+// type's shared field list (addAvailableFieldsSheet), plus the combined *Line
+// placeholders the default layout prints (F209), each inserted immediately
+// after the single field it combines — tax id after the vatin, contact line
+// after the phone, and so on. They are kept out of the shared per-type lists
+// on purpose: the Tunisian layout prints its own fixed labels, so its
+// workbooks stay byte-identical across a regeneration.
+func addDefaultLayoutFieldsSheet(f *excelize.File, fields []fieldRef, linesByAnchor map[string]fieldRef) {
+	merged := make([]fieldRef, 0, len(fields)+len(linesByAnchor))
+	for _, fr := range fields {
+		merged = append(merged, fr)
+		if line, ok := linesByAnchor[fr.placeholder]; ok {
+			merged = append(merged, line)
+		}
+	}
+	addAvailableFieldsSheet(f, merged)
+}
+
 // finalizeWorkbook keeps contentSheet active by default when a template
 // author opens the file (the "Available fields" sheet is documentation, not
 // what should greet them) and saves the workbook to outputPath.

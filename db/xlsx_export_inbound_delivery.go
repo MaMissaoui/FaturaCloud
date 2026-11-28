@@ -89,7 +89,7 @@ func (d *Database) FetchInboundDeliveryExportData(deliveryID string) (*InboundDe
 // buildInboundDeliveryScalarPlaceholders is the fixed namespace->field
 // allowlist for inboundDelivery/organization/vendor values.
 func buildInboundDeliveryScalarPlaceholders(delivery InboundDelivery, org Organization, vendor Vendor, currency string) map[string]string {
-	return map[string]string{
+	scalars := map[string]string{
 		"inboundDelivery.number":             delivery.DeliveryNumber,
 		"inboundDelivery.date":               formatOrgDate(delivery.DeliveryDate, org.DateFormat, orgLocation(org.Timezone)),
 		"inboundDelivery.currency":           currency,
@@ -112,13 +112,16 @@ func buildInboundDeliveryScalarPlaceholders(delivery InboundDelivery, org Organi
 
 		"vendor.name":        derefString(vendor.Name),
 		"vendor.vatin":       derefString(vendor.Vatin),
+		"vendor.taxIdLine":   counterpartyTaxIDLine(org, vendor.Vatin),
 		"vendor.email":       firstEmail(vendor.Emails),
 		"vendor.phone":       derefString(vendor.Phone),
+		"vendor.contactLine": joinNonEmpty(" | ", firstEmail(vendor.Emails), derefString(vendor.Phone)),
 		"vendor.street":      derefString(vendor.Street),
 		"vendor.houseNumber": derefString(vendor.HouseNumber),
 		"vendor.postalCode":  derefString(vendor.PostalCode),
 		"vendor.city":        derefString(vendor.City),
 	}
+	return addOrganizationLinePlaceholders(scalars, org)
 }
 
 // buildInboundDeliveryLineItemPlaceholders is the per-row namespace for the
