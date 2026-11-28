@@ -91,7 +91,7 @@ rule. Production was not read.
 | #    | Finding                                                                                                                                   | Area              | Severity          | Phase |
 | ---- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------- | ----- |
 | F211 | Saving a product writes its `unitCost` over the replayed average cost; the next stock-out books COGS at that value, then the replay discards it, so Inventory drifts from stock × cost | Ledger integrity  | **Medium-High**   | 1     |
-| F206 | The Tunisia layout prints its second totals row once per VAT rate: "Remise" on invoices, "Total TVA" on bills, POs and orders              | Documents         | **Medium-High**   | 2     |
+| F206 | The Tunisia layout prints its second totals row once per VAT rate: "Remise" on invoices, "Total TVA" on bills and POs                       | Documents         | **Medium-High**   | 2     |
 | F207 | The daily security scan was red for six days with no one acting on it; the image's OS fixes only reach users through a release             | Security / ops    | Medium            | done + 4 |
 | F208 | Every document PDF is US Letter, not A4                                                                                                    | Documents         | Low-Medium        | 2     |
 | F212 | An invoice or document number format without `{number}` is accepted, then stops all invoicing and Cash Book sales after the first one     | Numbering         | Low-Medium        | 3     |
@@ -218,9 +218,11 @@ Reproduced in the 3.74.4 image:
   The document reads as three discounts, 90 TND in all, against a net that
   only subtracts one.
 - A seeded bill (three rates) prints **"Total TVA 3 101,61 TND" three
-  times**. Bills, purchase orders and orders have "Total TVA" second in
-  their totals list (`incoming_invoice.go:33-35`, `purchase_order.go:28-30`,
-  `order.go:28-30`), so they repeat the tax total instead.
+  times**. Bills and purchase orders have "Total TVA" second in their
+  totals list (`incoming_invoice.go:33-35`, `purchase_order.go:28-30`), so
+  they repeat the tax total instead. Orders share that totals list but have
+  no VAT recap (`hasVatRecap` is set only for invoices, bills and POs), so
+  they are not affected.
 - A seeded Cash Book sale with two rates prints "Remise 0,00 TND" twice.
 - With a single VAT rate nothing repeats, which is presumably why earlier
   Docker checks of these templates didn't catch it.
