@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.75.1] - 2026-11-28
+
+No migrations: the schema stays at `0111`, so rolling back to 3.75.0 only means switching the image tag.
+
+### Fixed
+- The default document layout labels tax ids by the organization's country: "Matricule fiscal" for Tunisia, "USt-IdNr." for Germany, "N° TVA intracommunautaire" for France, "VAT ID" otherwise. The stamp line appears only when the fiscal stamp is enabled or the invoice carries one ("Timbre fiscal" for Tunisia), and empty email, phone, bank or tax-id fields no longer leave a stray "|" or label behind. The Tunisian layout is unchanged (F209, #609).
+
+### Changed
+- npm dependencies at their latest minor and patch releases (#607).
+
 ## [3.75.0] - 2026-11-28
 
 No migrations: the schema stays at `0111`, so rolling back to 3.74.5 only means switching the image tag. Fixes from the 2026-11-28 audit (`docs/audit-plan-2026-11-28.md`).
