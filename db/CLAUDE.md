@@ -175,6 +175,8 @@ The forms send a blank number and show the preview as a placeholder.
 - `db/document_template.go` (`0068`): one override per organization and type. Otherwise `resolveTemplateBytes` uses the embedded template for `org.DocumentLayout`. `ExportDocumentTemplateBytes` names downloads `<type>_<layout>.xlsx`. The upload is validated by opening it. **A new document type needs its export, a Settings card in `src/routes/settings/document-templates.tsx` and both embedded templates.** Orientation lives in `document_template_settings` (`db/document_template_settings.go`), is applied at fill time and wins over the template.
 - `db/xlsx_export.go`, `fillTemplate(templateBytes, scalars, blocks, logo, orientation)`: the type-agnostic engine.
   - Repeat blocks (`{{#lineItems}}`, optional `{{#taxLines}}`) are re-located after each expansion, and rows below are found by content, never a cached index.
+  - A totals row never shares the `{{#taxLines}}` repeat row, which expands to one row per rate (F206).
+  - Every template is A4 (paper size 9); `fillTemplate` sets A4 on an override with no paper size and keeps one that sets a size (F208).
   - `{{organization.logo}}` is an image anchor.
   - An unresolved placeholder is blanked and reported, never an error.
   - Money goes through `formatMoneyCents`, dates through `formatOrgDate`, and line totals through `lineTotalCents` (`math/big`).

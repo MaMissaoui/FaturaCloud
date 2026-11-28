@@ -105,19 +105,24 @@ func mergeCell(f *excelize.File, sheet, from, to string) {
 }
 
 // applyFitToPageWidth scales a sheet to always fit one page wide when
-// printed or converted to PDF, leaving height unconstrained. Required on
-// every generated template, not just cosmetic: without it, LibreOffice's PDF
-// conversion (db/pdf_convert.go) silently splits a wide line-item table
-// across multiple pages — found only by actually converting the invoice
-// template end-to-end (see CLAUDE.md's db/xlsx_export.go entry) after the
-// alignment fix alone looked correct in every other check.
+// printed or converted to PDF, leaving height unconstrained, and pins the
+// paper to A4 (Excel code 9). Required on every generated template, not just
+// cosmetic: without the fit setting, LibreOffice's PDF conversion
+// (db/pdf_convert.go) silently splits a wide line-item table across multiple
+// pages — found only by actually converting the invoice template
+// end-to-end (see CLAUDE.md's db/xlsx_export.go entry) after the alignment
+// fix alone looked correct in every other check. Without a paper size,
+// LibreOffice falls back to its locale default (US Letter in the locale-less
+// runtime image), which clips or shrinks an A4 print (F208).
 func applyFitToPageWidth(f *excelize.File, sheet string) {
 	fitToPage := true
 	if err := f.SetSheetProps(sheet, &excelize.SheetPropsOptions{FitToPage: &fitToPage}); err != nil {
 		log.Fatal(err)
 	}
+	paperSize := 9 // A4
 	fitToWidth, fitToHeight := 1, 0
 	if err := f.SetPageLayout(sheet, &excelize.PageLayoutOptions{
+		Size:        &paperSize,
 		FitToWidth:  &fitToWidth,
 		FitToHeight: &fitToHeight,
 	}); err != nil {
