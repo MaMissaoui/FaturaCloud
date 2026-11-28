@@ -2,6 +2,7 @@ package db
 
 import (
 	"errors"
+	"strings"
 	"testing"
 )
 
@@ -245,6 +246,63 @@ func TestInvoiceNumberFormatRejectsUnrecognizedToken(t *testing.T) {
 		InvoiceNumberFormat: ptr(""),
 	}); err != nil {
 		t.Fatalf("clearing to an empty string should be accepted: %v", err)
+	}
+
+	// F212: a saved format must carry a counter, or every invoice after the
+	// first (and every Cash Book sale) has no free number.
+	if _, err := d.CreateOrganization(CreateOrganizationRequest{
+		ID: "org-nocounter-create", InvoiceNumberFormat: ptr("FAC-{year}"),
+	}); !errors.As(err, &verr) {
+		t.Fatalf("CreateOrganization with no counter should be a *ValidationError, got %T (%v)", err, err)
+	}
+	if _, err := d.UpdateOrganization(org.ID, UpdateOrganizationRequest{
+		InvoiceNumberFormat: ptr("FAC-{year}"),
+	}); !errors.As(err, &verr) {
+		t.Fatalf("UpdateOrganization with no counter should be a *ValidationError, got %T (%v)", err, err)
+	}
+}
+
+// F212: an invoice format with no {number} repeats the same number, so every
+// invoice after the first (and every Cash Book sale) fails to find a free one.
+func TestValidateInvoiceNumberFormat(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		format      *string
+		wantMessage string // "" means valid
+	}{
+		{ptr("#{number}"), ""},
+		{ptr("{number}"), ""},
+		{ptr("INV-{year}-{number}"), ""},
+		{ptr("{year}-{month}-{day}-{clientCode}-{number}"), ""},
+		{ptr(""), ""},   // clear: falls back to DefaultInvoiceNumberFormat
+		{ptr("  "), ""}, // blank: same fallback
+		{nil, ""},       // omitted: passes through unchanged
+		{ptr("FAC-{year}"), "must contain {number}"},
+		{ptr("INV-{year}-{clientCode}"), "must contain {number}"},
+		{ptr("INV-{YYYY}-{NNNN}"), "unrecognized variable"},
+		// Invoice numbering has no {number:N} padding token (src/utils/invoice.ts
+		// doesn't substitute one), so it stays an unrecognized variable.
+		{ptr("INV-{number:4}"), "unrecognized variable"},
+	}
+	for _, c := range cases {
+		err := validateInvoiceNumberFormat(c.format)
+		shown := "<nil>"
+		if c.format != nil {
+			shown = *c.format
+		}
+		if c.wantMessage == "" {
+			if err != nil {
+				t.Errorf("validateInvoiceNumberFormat(%q): want no error, got %v", shown, err)
+			}
+			continue
+		}
+		if err == nil {
+			t.Errorf("validateInvoiceNumberFormat(%q): want error, got nil", shown)
+			continue
+		}
+		if !strings.Contains(err.Error(), c.wantMessage) {
+			t.Errorf("validateInvoiceNumberFormat(%q): error %q does not contain %q", shown, err, c.wantMessage)
+		}
 	}
 }
 

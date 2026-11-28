@@ -485,7 +485,7 @@ msgid "Accent color used across the app while this organization is selected."
 msgstr "Couleur d'accent utilisée dans toute l'application lorsque cette organisation est sélectionnée."
 
 #: src/routes/accounting/journal-entries/details.tsx:255
-#: src/routes/accounting/journal-entries/details.tsx:466
+#: src/routes/accounting/journal-entries/details.tsx:467
 #: src/routes/accounting/reports/balance-sheet.tsx:44
 #: src/routes/accounting/reports/daily-cash-movements.tsx:117
 #: src/routes/accounting/reports/daily-cash-movements.tsx:118
@@ -1924,7 +1924,7 @@ msgstr "Crée un instantané, l'enregistre dans la liste des sauvegardes et le t
 
 #: src/routes/accounting/journal-entries/details.tsx:305
 #: src/routes/accounting/journal-entries/details.tsx:349
-#: src/routes/accounting/journal-entries/details.tsx:494
+#: src/routes/accounting/journal-entries/details.tsx:495
 #: src/routes/accounting/trial-balance.tsx:183
 msgid "Credit"
 msgstr "Crédit"
@@ -2053,7 +2053,7 @@ msgstr "Base de données restaurée — actualisez pour voir les changements"
 #: src/components/payments/payment-panel.tsx:435
 #: src/routes/accounting/journal-entries.tsx:164
 #: src/routes/accounting/journal-entries/details.tsx:217
-#: src/routes/accounting/journal-entries/details.tsx:434
+#: src/routes/accounting/journal-entries/details.tsx:435
 #: src/routes/accounting/reports/daily-cash-movements.tsx:198
 #: src/routes/cash-book.tsx:279
 #: src/routes/cash-book.tsx:769
@@ -2161,7 +2161,7 @@ msgstr "Jours de retard"
 
 #: src/routes/accounting/journal-entries/details.tsx:286
 #: src/routes/accounting/journal-entries/details.tsx:346
-#: src/routes/accounting/journal-entries/details.tsx:486
+#: src/routes/accounting/journal-entries/details.tsx:487
 #: src/routes/accounting/trial-balance.tsx:175
 msgid "Debit"
 msgstr "Débit"
@@ -2275,7 +2275,7 @@ msgstr "Par défaut, le montant total. Saisir un montant supérieur n'enregistre
 #: src/components/tax-rates/form.tsx:152
 #: src/components/units-of-measure/form.tsx:109
 #: src/components/vendors/form.tsx:137
-#: src/routes/accounting/journal-entries/details.tsx:401
+#: src/routes/accounting/journal-entries/details.tsx:402
 #: src/routes/deliveries/details.tsx:560
 #: src/routes/inbound-deliveries/details.tsx:568
 #: src/routes/incoming-invoices/details.tsx:719
@@ -2306,7 +2306,7 @@ msgstr "Supprimer la facture ?"
 msgid "Delete this delivery?"
 msgstr "Supprimer cette livraison ?"
 
-#: src/routes/accounting/journal-entries/details.tsx:395
+#: src/routes/accounting/journal-entries/details.tsx:396
 msgid "Delete this draft?"
 msgstr "Supprimer ce brouillon ?"
 
@@ -2465,8 +2465,8 @@ msgstr "Déposer à la banque"
 #: src/routes/accounting/journal-entries.tsx:186
 #: src/routes/accounting/journal-entries/details.tsx:231
 #: src/routes/accounting/journal-entries/details.tsx:277
-#: src/routes/accounting/journal-entries/details.tsx:440
-#: src/routes/accounting/journal-entries/details.tsx:479
+#: src/routes/accounting/journal-entries/details.tsx:441
+#: src/routes/accounting/journal-entries/details.tsx:480
 #: src/routes/incoming-invoices/details.tsx:558
 #: src/routes/settings/activity-changes.ts:31
 #: src/routes/settings/tax-rates.tsx:122
@@ -3985,7 +3985,7 @@ msgstr "TVA déductible (Achats)"
 msgid "Intra-community supply (EEA)"
 msgstr "Livraison intracommunautaire (EEE)"
 
-#: src/utils/document-number.ts:34
+#: src/utils/document-number.ts:39
 msgid "Invalid variable: {match}. Valid variables are: {validVariables}"
 msgstr "Variable non valide : {match}. Les variables valides sont : {validVariables}"
 
@@ -4154,7 +4154,7 @@ msgstr "Ses prêts sont supprimés ; leurs écritures d'ouverture sont contrepas
 
 #: src/routes/accounting/journal-entries.tsx:175
 #: src/routes/accounting/journal-entries/details.tsx:205
-#: src/routes/accounting/journal-entries/details.tsx:431
+#: src/routes/accounting/journal-entries/details.tsx:432
 #: src/routes/settings/activity-changes.ts:161
 #: src/routes/settings/activity.tsx:83
 msgid "Journal"
@@ -4185,7 +4185,7 @@ msgstr "Écritures"
 msgid "Journal entries can only be posted within an open fiscal year. Create one to start using the general ledger."
 msgstr "Les écritures ne peuvent être comptabilisées que dans un exercice ouvert. Créez-en un pour commencer à utiliser la comptabilité générale."
 
-#: src/routes/accounting/journal-entries/details.tsx:371
+#: src/routes/accounting/journal-entries/details.tsx:372
 #: src/routes/settings/activity-changes.ts:281
 #: src/routes/settings/activity.tsx:81
 msgid "Journal entry"
@@ -4923,8 +4923,8 @@ msgstr "Prochaine exécution : {nextRunLabel}"
 #: src/components/units-of-measure/form.tsx:105
 #: src/components/vendors/form.tsx:133
 #: src/routes/accounting/fiscal-periods.tsx:238
-#: src/routes/accounting/journal-entries/details.tsx:388
-#: src/routes/accounting/journal-entries/details.tsx:398
+#: src/routes/accounting/journal-entries/details.tsx:389
+#: src/routes/accounting/journal-entries/details.tsx:399
 #: src/routes/deliveries/details.tsx:557
 #: src/routes/deliveries/details.tsx:582
 #: src/routes/inbound-deliveries/details.tsx:565
@@ -6077,7 +6077,7 @@ msgstr "Veuillez entrer vos commentaires"
 msgid "Please enter your password"
 msgstr "Veuillez saisir votre mot de passe"
 
-#: src/routes/accounting/journal-entries/details.tsx:528
+#: src/routes/accounting/journal-entries/details.tsx:529
 msgid "Please explain why this entry is being reversed!"
 msgstr "Veuillez expliquer pourquoi cette écriture est extournée !"
 
@@ -6122,7 +6122,7 @@ msgid "Please select a date range!"
 msgstr "Veuillez sélectionner une période !"
 
 #: src/routes/accounting/journal-entries/details.tsx:218
-#: src/routes/accounting/journal-entries/details.tsx:520
+#: src/routes/accounting/journal-entries/details.tsx:521
 msgid "Please select a date!"
 msgstr "Veuillez sélectionner une date !"
 
@@ -6151,11 +6151,11 @@ msgstr "Portrait"
 msgid "Possible duplicate"
 msgstr "Doublon possible"
 
-#: src/routes/accounting/journal-entries/details.tsx:391
+#: src/routes/accounting/journal-entries/details.tsx:392
 msgid "Post"
 msgstr "Comptabiliser"
 
-#: src/routes/accounting/journal-entries/details.tsx:385
+#: src/routes/accounting/journal-entries/details.tsx:386
 msgid "Post this entry? It cannot be edited afterward."
 msgstr "Comptabiliser cette écriture ? Elle ne pourra plus être modifiée ensuite."
 
@@ -6614,7 +6614,7 @@ msgstr "Date du taux"
 msgid "Ready to import. Compare the totals per customer with the paper register first."
 msgstr "Prêt à importer. Comparez d'abord les totaux par client avec le registre papier."
 
-#: src/routes/accounting/journal-entries/details.tsx:526
+#: src/routes/accounting/journal-entries/details.tsx:527
 msgid "Reason"
 msgstr "Motif"
 
@@ -6721,7 +6721,7 @@ msgstr "Réf."
 #: src/components/stock/movement-form.tsx:271
 #: src/routes/accounting/journal-entries.tsx:200
 #: src/routes/accounting/journal-entries/details.tsx:224
-#: src/routes/accounting/journal-entries/details.tsx:437
+#: src/routes/accounting/journal-entries/details.tsx:438
 #: src/routes/cash-book.tsx:428
 #: src/routes/cash-book.tsx:960
 #: src/routes/inventory.tsx:643
@@ -6982,7 +6982,7 @@ msgstr "Chiffre d'affaires par produit"
 msgid "Revenue Trend"
 msgstr "Évolution du chiffre d'affaires"
 
-#: src/routes/accounting/journal-entries/details.tsx:519
+#: src/routes/accounting/journal-entries/details.tsx:520
 msgid "Reversal date"
 msgstr "Date d'extourne"
 
@@ -6990,17 +6990,17 @@ msgstr "Date d'extourne"
 msgid "Reversal of entry"
 msgstr "Extourne de l'écriture"
 
-#: src/routes/accounting/journal-entries/details.tsx:458
+#: src/routes/accounting/journal-entries/details.tsx:459
 #: src/routes/settings/activity-changes.ts:173
 msgid "Reversal reason"
 msgstr "Motif de l'extourne"
 
-#: src/routes/accounting/journal-entries/details.tsx:418
-#: src/routes/accounting/journal-entries/details.tsx:424
+#: src/routes/accounting/journal-entries/details.tsx:419
+#: src/routes/accounting/journal-entries/details.tsx:425
 msgid "Reverse"
 msgstr "Extourner"
 
-#: src/routes/accounting/journal-entries/details.tsx:504
+#: src/routes/accounting/journal-entries/details.tsx:505
 msgid "Reverse journal entry"
 msgstr "Extourner l'écriture"
 
@@ -7010,11 +7010,11 @@ msgstr "Extourner l'écriture"
 msgid "Reversed"
 msgstr "Extournée"
 
-#: src/routes/accounting/journal-entries/details.tsx:451
+#: src/routes/accounting/journal-entries/details.tsx:452
 msgid "Reversed by"
 msgstr "Annulée par"
 
-#: src/routes/accounting/journal-entries/details.tsx:444
+#: src/routes/accounting/journal-entries/details.tsx:445
 msgid "Reverses"
 msgstr "Extourne"
 
@@ -7887,6 +7887,10 @@ msgstr "Le solde du client n’a pas pu être chargé."
 msgid "The day the app takes over from the paper register. What's still owed on open loans is brought forward on this date."
 msgstr "Le jour où l'application prend le relais du registre papier. Le reste dû des prêts en cours est repris à cette date."
 
+#: src/utils/invoice.ts:43
+msgid "The invoice number format must contain {numberToken}"
+msgstr "Le format du numéro de facture doit contenir {numberToken}."
+
 #: src/components/organizations/organization-edit-drawer.tsx:416
 msgid "The ISO country code — drives currency/date formatting defaults and which e-invoicing profile applies. Separate from the Country field near the top, which only picks a starter chart of accounts."
 msgstr "Le code pays ISO — détermine les formats de devise/date par défaut et le profil de facturation électronique applicable. Distinct du champ Pays plus haut, qui ne fait que choisir un plan comptable de départ."
@@ -7898,6 +7902,10 @@ msgstr "La langue dans laquelle le montant en lettres est imprimé. Automatique 
 #: src/routes/settings/document-numbering.tsx:259
 msgid "The number format and next counter for each document type. Invoice numbering is configured separately under Invoice settings."
 msgstr "Le format du numéro et le prochain compteur pour chaque type de document. La numérotation des factures est configurée séparément dans les paramètres Facture."
+
+#: src/utils/document-number.ts:52
+msgid "The number format must contain {numberToken} or {paddedNumberTokenExample}"
+msgstr "Le format de numéro doit contenir {numberToken} ou {paddedNumberTokenExample}."
 
 #: src/routes/incoming-invoices/details.tsx:398
 msgid "The number on the vendor's invoice"
@@ -7950,7 +7958,7 @@ msgstr "L'import peut être annulé depuis la liste ci-dessous tant qu'aucun de 
 msgid "This cannot be undone."
 msgstr "Cette action est irréversible."
 
-#: src/routes/accounting/journal-entries/details.tsx:413
+#: src/routes/accounting/journal-entries/details.tsx:414
 msgid "This entry was posted from a document. Undo it from the document."
 msgstr "Cette écriture provient d'un document. Annulez-la depuis le document."
 
@@ -8779,8 +8787,8 @@ msgstr "Taux de retenue à la source"
 #: src/components/units-of-measure/form.tsx:104
 #: src/components/vendors/form.tsx:132
 #: src/routes/accounting/fiscal-periods.tsx:237
-#: src/routes/accounting/journal-entries/details.tsx:387
-#: src/routes/accounting/journal-entries/details.tsx:397
+#: src/routes/accounting/journal-entries/details.tsx:388
+#: src/routes/accounting/journal-entries/details.tsx:398
 #: src/routes/deliveries/details.tsx:556
 #: src/routes/deliveries/details.tsx:581
 #: src/routes/inbound-deliveries/details.tsx:564
