@@ -133,13 +133,13 @@ func mergeExportMetaPlaceholders(scalars map[string]string, dateFormat *string, 
 //
 // orientation is "portrait", "landscape", or "" — "" means no org override
 // exists (db.GetDocumentTemplateOrientation's no-row case) and the
-// template's own authored page setup is left completely untouched, so
-// every organization that has never visited the orientation setting gets
-// byte-identical output to before this parameter existed. A non-empty
-// value always wins over whatever the source template (embedded default or
-// an org's own upload) itself specifies — see the doc comment on
+// template's own authored orientation is left untouched, so every
+// organization that has never visited the orientation setting keeps it. A
+// non-empty value always wins over whatever the source template (embedded
+// default or an org's own upload) itself specifies — see the doc comment on
 // db.SetDocumentTemplateOrientation for why that's the deliberate
-// direction, not just a default.
+// direction, not just a default. The paper size is handled separately: A4
+// unless the template names one.
 func fillTemplate(templateBytes []byte, scalars map[string]string, blocks []repeatBlock, logo []byte, orientation string) ([]byte, []string, error) {
 	f, err := openXLSX(templateBytes)
 	if err != nil {
@@ -150,6 +150,25 @@ func fillTemplate(templateBytes []byte, scalars map[string]string, blocks []repe
 	sheet := f.GetSheetName(0)
 	if sheet == "" {
 		return nil, nil, fmt.Errorf("fill_template: template has no sheets")
+	}
+
+	// Papersize defaults to A4 when the template doesn't choose one. The
+	// embedded templates pin A4 themselves (db/templates/gen/styles.go's
+	// applyFitToPageWidth), but an organization's uploaded override may not,
+	// and without an explicit size LibreOffice uses its locale default (US
+	// Letter in the locale-less runtime image), which clips or shrinks an A4
+	// print (F208). GetPageLayout reports 0 both for a sheet without a
+	// pageSetup element and for one whose pageSetup omits the attribute, so 0
+	// means "unset"; an override that really picks a size keeps it.
+	layout, err := f.GetPageLayout(sheet)
+	if err != nil {
+		return nil, nil, fmt.Errorf("fill_template: read page layout: %w", err)
+	}
+	if layout.Size == nil || *layout.Size == 0 {
+		paperSize := 9 // A4
+		if err := f.SetPageLayout(sheet, &excelize.PageLayoutOptions{Size: &paperSize}); err != nil {
+			return nil, nil, fmt.Errorf("fill_template: set paper size: %w", err)
+		}
 	}
 
 	// Expand every repeat block, re-locating each marker every time: an

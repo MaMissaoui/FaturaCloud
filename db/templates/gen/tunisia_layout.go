@@ -135,9 +135,11 @@ func buildTunisiaLayout(spec tunisiaLayoutSpec) *excelize.File {
 	const markerCol = "J"
 	set(markerCol+strconv.Itoa(repeatRow), "{{#lineItems}}")
 
-	// VAT recap on the left, totals block on the right, both after a gap.
+	// VAT recap on the left, totals block on the right/below, both after a
+	// gap.
 	vatHeader := repeatRow + 3
 	wordsRow := vatHeader
+	totalsStart := vatHeader
 	if spec.hasVatRecap {
 		set("A"+strconv.Itoa(vatHeader), "Taux TVA %")
 		set("B"+strconv.Itoa(vatHeader), "Base TVA")
@@ -157,7 +159,13 @@ func buildTunisiaLayout(spec tunisiaLayoutSpec) *excelize.File {
 		style("C"+strconv.Itoa(vatRepeat), styles.boxed)
 		// Marker in the same far-right column as the line-item marker.
 		set(markerCol+strconv.Itoa(vatRepeat), "{{#taxLines}}")
-		wordsRow = vatRepeat + len(spec.totals) + 2
+		// Totals start below the recap's repeat row, never on it: fillTemplate
+		// duplicates that whole sheet row once per tax rate, so a totals label
+		// sharing it printed once per rate (F206). Rows below are shifted down
+		// by the expansion and located by content, so the gap is stable
+		// whatever the rate count.
+		totalsStart = vatRepeat + 1
+		wordsRow = totalsStart + len(spec.totals) + 3
 		if len(spec.totals) == 0 {
 			wordsRow = vatRepeat + 2
 		}
@@ -169,7 +177,7 @@ func buildTunisiaLayout(spec tunisiaLayoutSpec) *excelize.File {
 		// happens to use, so the recap (A:C) and the totals (D..) never
 		// overlap even on a narrow table.
 		for i, t := range spec.totals {
-			r := vatHeader + i
+			r := totalsStart + i
 			rc := strconv.Itoa(r)
 			set("D"+rc, t.label)
 			set("F"+rc, t.amount)

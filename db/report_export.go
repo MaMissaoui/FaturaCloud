@@ -106,9 +106,8 @@ func reportWorkbook(title, subtitle string) (*excelize.File, string, int, error)
 	// A4 portrait (Excel paper-size code 9). Setting an explicit paper size
 	// matters: without one, writing a pageSetup element makes LibreOffice
 	// fall back to Letter, silently changing these reports' page size from
-	// the A4 they were before this page setup existed. (The document
-	// templates don't set one either and so convert to Letter — a separate
-	// pre-existing behaviour, not touched here.)
+	// the A4 they were before this page setup existed. The document templates
+	// (and fillTemplate for an override that sets none) pin A4 the same way.
 	paperSize := 9
 	fitToWidth, fitToHeight := 1, 0
 	if err := f.SetPageLayout(sheet, &excelize.PageLayoutOptions{
