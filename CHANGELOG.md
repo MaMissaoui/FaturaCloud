@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.74.5] - 2026-11-28
+
+No migrations: the schema stays at `0111`, so rolling back to 3.74.4 only means switching the image tag. **Security release: deploy it promptly.**
+
+### Security
+- The runtime image is rebuilt on the current Debian trixie base (#595), and its build-time `apt-get upgrade` picks up Debian's fixes for krb5 (`libkrb5-3`, `libgssapi-krb5-2`, `libk5crypto3`, `libkrb5support0`: CVE-2026-107364, CVE-2026-71199, CVE-2026-71200 and others) and `libzstd1` (CVE-2026-124851). The daily `security.yml` image scan had been red on 3.74.4 since 2026-11-23.
+- `modernc.org/sqlite` 1.63.0, `modernc.org/libc` 1.82.14 and `modernc.org/memory` 1.13.1 (#596).
+
+### Changed
+- `dataaxiom/ghcr-cleanup-action` 1.3.0 (#597).
+
 ## [3.74.4] - 2026-11-21
 
 No migrations: the schema stays at `0111`, so rolling back to 3.74.3 only means switching the image tag. **Security release: deploy it promptly.**
