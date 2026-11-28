@@ -164,7 +164,7 @@ msgstr "{0, plural, one {unité} other {unités}}"
 
 #. placeholder {0}: res.updated
 #. placeholder {1}: res.unchanged
-#: src/routes/inventory.tsx:291
+#: src/routes/inventory.tsx:322
 msgid "{0} adjusted, {1} unchanged"
 msgstr "{0} ajusté(s), {1} inchangé(s)"
 
@@ -205,7 +205,7 @@ msgid "{0} deliveries exist for order {1}:"
 msgstr "{0} livraisons existent pour la commande {1} :"
 
 #. placeholder {0}: product.name
-#: src/components/cash-book/use-cash-book.ts:815
+#: src/components/cash-book/use-cash-book.ts:828
 msgid "{0} has no unit cost, so this sale will be refused — give the product a unit cost, or switch the organization's inventory valuation to Quantities only."
 msgstr "{0} n'a pas de coût unitaire, cette vente sera donc refusée — donnez un coût unitaire au produit, ou passez la valorisation des stocks de l'organisation à « Quantités uniquement »."
 
@@ -297,7 +297,7 @@ msgid "{0}, {1} failed."
 msgstr "{0}, {1} en échec."
 
 #. placeholder {0}: product.name
-#: src/components/cash-book/use-cash-book.ts:811
+#: src/components/cash-book/use-cash-book.ts:824
 msgid "{0}: {onHand} in stock — this sale will take it below zero."
 msgstr "{0} : {onHand} en stock — cette vente le fera passer sous zéro."
 
@@ -385,7 +385,7 @@ msgstr "% par jour"
 #~ msgstr "← Retour à la recherche"
 
 #: src/components/currency/currency-fields.tsx:104
-#: src/components/payments/payment-panel.tsx:494
+#: src/components/payments/payment-panel.tsx:519
 #: src/routes/invoices/details.tsx:660
 msgid "1 {currency} = this many {orgCurrency}"
 msgstr "1 {currency} équivaut à autant de {orgCurrency}"
@@ -452,7 +452,7 @@ msgstr "61 à 90 jours"
 msgid "90+ days"
 msgstr "90+ jours"
 
-#: src/components/cash-book/use-cash-book.ts:581
+#: src/components/cash-book/use-cash-book.ts:594
 msgid "A customer with this phone number already exists"
 msgstr "Un client avec ce numéro de téléphone existe déjà"
 
@@ -613,7 +613,7 @@ msgstr "Adresse"
 msgid "Adjust stock to zero first"
 msgstr "Ramenez d'abord le stock à zéro"
 
-#: src/routes/inventory.tsx:67
+#: src/routes/inventory.tsx:68
 msgid "Adjustment"
 msgstr "Ajustement"
 
@@ -670,7 +670,7 @@ msgstr "Toutes les familles"
 msgid "All fiscal years"
 msgstr "Tous les exercices"
 
-#: src/routes/accounting/journal-entries.tsx:96
+#: src/routes/accounting/journal-entries.tsx:102
 msgid "All journals"
 msgstr "Tous les journaux"
 
@@ -682,7 +682,7 @@ msgstr "Toutes les périodes"
 msgid "All states"
 msgstr "Tous les états"
 
-#: src/routes/accounting/journal-entries.tsx:104
+#: src/routes/accounting/journal-entries.tsx:110
 msgid "All statuses"
 msgstr "Tous les statuts"
 
@@ -712,7 +712,7 @@ msgstr "Déjà facturé"
 #: src/components/cash-book/loan-register.tsx:266
 #: src/components/cash-book/loan-register.tsx:371
 #: src/components/cash-book/modals.tsx:195
-#: src/components/payments/payment-panel.tsx:422
+#: src/components/payments/payment-panel.tsx:447
 #: src/routes/accounting/reports/balance-sheet.tsx:46
 #: src/routes/accounting/reports/profit-and-loss.tsx:68
 #: src/routes/cash-book.tsx:651
@@ -723,7 +723,7 @@ msgid "Amount"
 msgstr "Montant"
 
 #: src/components/cash-book/modals.tsx:110
-#: src/components/payments/payment-panel.tsx:358
+#: src/components/payments/payment-panel.tsx:383
 msgid "Amount ({currency})"
 msgstr "Montant ({currency})"
 
@@ -926,7 +926,7 @@ msgstr "Échec de la sauvegarde : {0}"
 msgid "Backup history"
 msgstr "Historique des sauvegardes"
 
-#: src/components/payments/payment-panel.tsx:394
+#: src/components/payments/payment-panel.tsx:419
 #: src/routes/accounting/reports/ap-aging.tsx:157
 #: src/routes/accounting/reports/ar-aging.tsx:157
 msgid "Balance due"
@@ -961,7 +961,7 @@ msgstr "Équilibrée"
 msgid "Bank"
 msgstr "Banque"
 
-#: src/components/payments/payment-panel.tsx:344
+#: src/components/payments/payment-panel.tsx:369
 msgid "Bank / cash account"
 msgstr "Compte bancaire / caisse"
 
@@ -1144,13 +1144,13 @@ msgstr "Taxe générale indirecte des îles Canaries"
 #: src/components/cash-book/modals.tsx:54
 #: src/components/cash-book/modals.tsx:105
 #: src/components/cash-book/modals.tsx:174
-#: src/components/cash-book/use-cash-book.ts:584
+#: src/components/cash-book/use-cash-book.ts:597
 #: src/components/clients/form.tsx:183
 #: src/components/feedback-modal.tsx:55
 #: src/components/imports/form.tsx:272
 #: src/components/organizations/organization-edit-drawer.tsx:141
 #: src/components/payment-terms/form.tsx:111
-#: src/components/payments/payment-panel.tsx:316
+#: src/components/payments/payment-panel.tsx:341
 #: src/components/product-families/form.tsx:112
 #: src/components/products/bom-editor-drawer.tsx:318
 #: src/components/products/bom-editor-drawer.tsx:330
@@ -1285,7 +1285,7 @@ msgstr "Moyens de paiement du livre de caisse"
 msgid "Cash movement"
 msgstr "Mouvement de caisse"
 
-#: src/components/cash-book/use-cash-book.ts:462
+#: src/components/cash-book/use-cash-book.ts:470
 msgid "Cash movement recorded"
 msgstr "Mouvement de caisse enregistré"
 
@@ -1330,7 +1330,7 @@ msgstr "Espèces, carte et virement"
 
 #: src/components/products/form.tsx:513
 #: src/components/products/product-summary-panel.tsx:121
-#: src/routes/inventory.tsx:404
+#: src/routes/inventory.tsx:437
 #: src/routes/products.tsx:730
 #: src/routes/reporting/tax-summary.tsx:62
 #: src/routes/settings/activity-changes.ts:313
@@ -1397,7 +1397,7 @@ msgstr "Choisir un fichier"
 
 #: src/components/cash-book/shared.tsx:94
 #: src/components/cash-book/shared.tsx:259
-#: src/components/cash-book/use-cash-book.ts:559
+#: src/components/cash-book/use-cash-book.ts:572
 #: src/routes/settings/loan-import.tsx:383
 msgid "CIN"
 msgstr "CIN"
@@ -1599,9 +1599,9 @@ msgstr "Terminés"
 
 #: src/components/products/bom-editor-drawer.tsx:435
 #: src/components/products/product-summary-panel.tsx:126
-#: src/routes/inventory.tsx:354
-#: src/routes/inventory.tsx:414
-#: src/routes/inventory.tsx:477
+#: src/routes/inventory.tsx:383
+#: src/routes/inventory.tsx:447
+#: src/routes/inventory.tsx:510
 #: src/routes/production-orders/details.tsx:318
 #: src/routes/production-orders/details.tsx:608
 #: src/routes/products.tsx:740
@@ -1982,7 +1982,7 @@ msgid "Customer loans"
 msgstr "Crédits clients"
 
 #: src/components/cash-book/shared.tsx:92
-#: src/components/cash-book/use-cash-book.ts:557
+#: src/components/cash-book/use-cash-book.ts:570
 msgid "Customer no."
 msgstr "N° client"
 
@@ -2049,9 +2049,9 @@ msgstr "Base de données restaurée — actualisez pour voir les changements"
 #: src/components/cash-book/loan-register.tsx:354
 #: src/components/imports/form.tsx:302
 #: src/components/invoices/pdf.tsx:236
-#: src/components/payments/payment-panel.tsx:321
-#: src/components/payments/payment-panel.tsx:410
-#: src/routes/accounting/journal-entries.tsx:158
+#: src/components/payments/payment-panel.tsx:346
+#: src/components/payments/payment-panel.tsx:435
+#: src/routes/accounting/journal-entries.tsx:164
 #: src/routes/accounting/journal-entries/details.tsx:217
 #: src/routes/accounting/journal-entries/details.tsx:434
 #: src/routes/accounting/reports/daily-cash-movements.tsx:198
@@ -2062,7 +2062,7 @@ msgstr "Base de données restaurée — actualisez pour voir les changements"
 #: src/routes/imports.tsx:199
 #: src/routes/incoming-invoices.tsx:180
 #: src/routes/incoming-invoices.tsx:354
-#: src/routes/inventory.tsx:563
+#: src/routes/inventory.tsx:596
 #: src/routes/invoices/details.tsx:685
 #: src/routes/invoices/index.tsx:251
 #: src/routes/invoices/index.tsx:411
@@ -2293,8 +2293,8 @@ msgstr "Supprimer"
 msgid "Delete failed"
 msgstr "Échec de la suppression"
 
-#: src/routes/inventory.tsx:628
-#: src/routes/inventory.tsx:645
+#: src/routes/inventory.tsx:661
+#: src/routes/inventory.tsx:678
 msgid "Delete movement"
 msgstr "Supprimer le mouvement"
 
@@ -2338,7 +2338,7 @@ msgstr "Supprimer cet ordre de fabrication ?"
 msgid "Delete this purchase order?"
 msgstr "Supprimer cette commande d'achat ?"
 
-#: src/routes/inventory.tsx:631
+#: src/routes/inventory.tsx:664
 msgid "Delete this stock movement? The stock level will be recalculated."
 msgstr "Supprimer ce mouvement de stock ? Le niveau de stock sera recalculé."
 
@@ -2462,7 +2462,7 @@ msgstr "Déposer à la banque"
 #: src/components/products/product-summary-panel.tsx:322
 #: src/components/tax-rates/form.tsx:191
 #: src/components/tax-rates/form.tsx:192
-#: src/routes/accounting/journal-entries.tsx:180
+#: src/routes/accounting/journal-entries.tsx:186
 #: src/routes/accounting/journal-entries/details.tsx:231
 #: src/routes/accounting/journal-entries/details.tsx:277
 #: src/routes/accounting/journal-entries/details.tsx:440
@@ -2545,7 +2545,7 @@ msgid "Document numbering"
 msgstr "Numérotation des documents"
 
 #: src/layouts/base.tsx:340
-#: src/routes/settings/document-numbering.tsx:251
+#: src/routes/settings/document-numbering.tsx:256
 msgid "Document Numbering"
 msgstr "Numérotation des documents"
 
@@ -2826,7 +2826,7 @@ msgstr "E-mails"
 msgid "Emerald"
 msgstr "Émeraude"
 
-#: src/routes/inventory.tsx:323
+#: src/routes/inventory.tsx:350
 msgid "Enable \"Track inventory\" on a product (Master Data → Products) to see it here."
 msgstr "Activez « Suivre l'inventaire » sur un produit (Données de base → Produits) pour le voir ici."
 
@@ -2875,7 +2875,7 @@ msgstr "Saisir les numéros de série produits"
 msgid "Enter received serial numbers"
 msgstr "Saisir les numéros de série reçus"
 
-#: src/routes/accounting/journal-entries.tsx:149
+#: src/routes/accounting/journal-entries.tsx:155
 msgid "Entry #"
 msgstr "N° d'écriture"
 
@@ -2926,7 +2926,7 @@ msgid "Exchange loss account"
 msgstr "Compte de pertes de change"
 
 #: src/components/currency/currency-fields.tsx:102
-#: src/components/payments/payment-panel.tsx:492
+#: src/components/payments/payment-panel.tsx:517
 #: src/routes/invoices/details.tsx:652
 #: src/routes/settings/activity-changes.ts:91
 msgid "Exchange rate"
@@ -2975,9 +2975,9 @@ msgstr "Charges"
 msgid "Export DATEV"
 msgstr "Exporter DATEV"
 
-#: src/components/cash-book/use-cash-book.ts:383
-#: src/components/cash-book/use-cash-book.ts:403
-#: src/components/cash-book/use-cash-book.ts:425
+#: src/components/cash-book/use-cash-book.ts:391
+#: src/components/cash-book/use-cash-book.ts:411
+#: src/components/cash-book/use-cash-book.ts:433
 #: src/components/document-export-buttons.tsx:30
 msgid "Export failed"
 msgstr "Échec de l'export"
@@ -3107,7 +3107,7 @@ msgstr "Échec de la récupération des organisations"
 msgid "Failed to fetch payment terms"
 msgstr "Échec du chargement des conditions de paiement"
 
-#: src/components/payments/payment-panel.tsx:184
+#: src/components/payments/payment-panel.tsx:190
 msgid "Failed to fetch payments"
 msgstr "Échec du chargement des paiements"
 
@@ -3185,11 +3185,11 @@ msgstr "Échec du chargement des mouvements de caisse"
 #~ msgid "Failed to load invoice"
 #~ msgstr "Échec du chargement de la facture"
 
-#: src/components/cash-book/use-cash-book.ts:289
+#: src/components/cash-book/use-cash-book.ts:293
 msgid "Failed to load loan status"
 msgstr "Échec du chargement du statut des crédits"
 
-#: src/routes/settings/document-numbering.tsx:211
+#: src/routes/settings/document-numbering.tsx:214
 msgid "Failed to load numbering settings"
 msgstr "Impossible de charger les paramètres de numérotation"
 
@@ -3201,7 +3201,7 @@ msgstr "Impossible de charger l'organisation"
 msgid "Failed to load page orientation"
 msgstr "Échec du chargement de l'orientation de la page"
 
-#: src/components/cash-book/use-cash-book.ts:325
+#: src/components/cash-book/use-cash-book.ts:331
 msgid "Failed to load payment history"
 msgstr "Échec du chargement de l'historique des paiements"
 
@@ -3209,7 +3209,7 @@ msgstr "Échec du chargement de l'historique des paiements"
 msgid "Failed to load products"
 msgstr "Impossible de charger les produits"
 
-#: src/routes/inventory.tsx:222
+#: src/routes/inventory.tsx:236
 msgid "Failed to load stock movements"
 msgstr "Impossible de charger les mouvements de stock"
 
@@ -3237,16 +3237,16 @@ msgstr "Échec du chargement de la version"
 msgid "Failed to post journal entry"
 msgstr "Échec de la comptabilisation de l'écriture"
 
-#: src/components/cash-book/use-cash-book.ts:467
+#: src/components/cash-book/use-cash-book.ts:475
 msgid "Failed to record cash movement"
 msgstr "Échec de l'enregistrement du mouvement de caisse"
 
-#: src/components/cash-book/use-cash-book.ts:788
-#: src/components/payments/payment-panel.tsx:300
+#: src/components/cash-book/use-cash-book.ts:801
+#: src/components/payments/payment-panel.tsx:325
 msgid "Failed to record payment"
 msgstr "Échec de l'enregistrement du paiement"
 
-#: src/components/cash-book/use-cash-book.ts:698
+#: src/components/cash-book/use-cash-book.ts:711
 msgid "Failed to record sale"
 msgstr "Échec de l'enregistrement de la vente"
 
@@ -3271,7 +3271,7 @@ msgstr "Échec de l'extourne de l'écriture"
 msgid "Failed to save bill of materials"
 msgstr "Échec de l'enregistrement de la nomenclature"
 
-#: src/routes/settings/document-numbering.tsx:241
+#: src/routes/settings/document-numbering.tsx:246
 msgid "Failed to save numbering settings"
 msgstr "Impossible d'enregistrer les paramètres de numérotation"
 
@@ -3339,7 +3339,7 @@ msgstr "Échec de la mise à jour du statut de la commande d'achat"
 msgid "Failed to update user"
 msgstr "Échec de la mise à jour de l'utilisateur"
 
-#: src/components/payments/payment-panel.tsx:256
+#: src/components/payments/payment-panel.tsx:281
 msgid "Failed to void payment"
 msgstr "Échec de l'annulation du paiement"
 
@@ -3373,22 +3373,22 @@ msgstr "Fichier"
 msgid "File is too large (max 500 MB)"
 msgstr "Fichier trop volumineux (max 500 Mo)"
 
-#: src/routes/inventory.tsx:521
-#: src/routes/inventory.tsx:522
+#: src/routes/inventory.tsx:554
+#: src/routes/inventory.tsx:555
 msgid "Filter by movement type"
 msgstr "Filtrer par type de mouvement"
 
-#: src/routes/inventory.tsx:501
-#: src/routes/inventory.tsx:502
+#: src/routes/inventory.tsx:534
+#: src/routes/inventory.tsx:535
 msgid "Filter by product"
 msgstr "Filtrer par produit"
 
-#: src/routes/inventory.tsx:341
-#: src/routes/inventory.tsx:342
+#: src/routes/inventory.tsx:368
+#: src/routes/inventory.tsx:369
 msgid "Filter by product type"
 msgstr "Filtrer par type de produit"
 
-#: src/routes/inventory.tsx:542
+#: src/routes/inventory.tsx:575
 msgid "Filter by reference"
 msgstr "Filtrer par référence"
 
@@ -3456,7 +3456,7 @@ msgstr "Filtrer les recettes"
 msgid "Filter vendors"
 msgstr "Filtrer les fournisseurs"
 
-#: src/routes/inventory.tsx:472
+#: src/routes/inventory.tsx:505
 msgid "Filtered by product type, set above"
 msgstr "Filtré par type de produit, défini ci-dessus"
 
@@ -3470,9 +3470,9 @@ msgstr "Terminez ou quittez la vente pour changer d’affichage"
 
 #: src/components/products/form.tsx:524
 #: src/components/products/product-summary-panel.tsx:124
-#: src/routes/inventory.tsx:351
-#: src/routes/inventory.tsx:410
-#: src/routes/inventory.tsx:475
+#: src/routes/inventory.tsx:380
+#: src/routes/inventory.tsx:443
+#: src/routes/inventory.tsx:508
 #: src/routes/products.tsx:413
 #: src/routes/products.tsx:601
 #: src/routes/products.tsx:736
@@ -3889,7 +3889,7 @@ msgstr "Imports"
 #: src/components/dashboard/till-panel.tsx:86
 #: src/routes/accounting/reports/daily-cash-movements.tsx:213
 #: src/routes/cash-book.tsx:553
-#: src/routes/inventory.tsx:44
+#: src/routes/inventory.tsx:45
 msgid "In"
 msgstr "Entrée"
 
@@ -3991,7 +3991,7 @@ msgstr "Variable non valide : {match}. Les variables valides sont : {validVariab
 
 #: src/layouts/base.tsx:635
 #: src/layouts/base.tsx:642
-#: src/routes/inventory.tsx:281
+#: src/routes/inventory.tsx:312
 msgid "Inventory"
 msgstr "Inventaire"
 
@@ -4152,7 +4152,7 @@ msgstr "Elle a été précédemment approuvée avec une dérogation — décoche
 msgid "Its loans are removed; their opening entries are reversed."
 msgstr "Ses prêts sont supprimés ; leurs écritures d'ouverture sont contrepassées."
 
-#: src/routes/accounting/journal-entries.tsx:169
+#: src/routes/accounting/journal-entries.tsx:175
 #: src/routes/accounting/journal-entries/details.tsx:205
 #: src/routes/accounting/journal-entries/details.tsx:431
 #: src/routes/settings/activity-changes.ts:161
@@ -4177,7 +4177,7 @@ msgid "journal entr(y/ies)"
 msgstr "écriture(s)"
 
 #: src/layouts/base.tsx:729
-#: src/routes/accounting/journal-entries.tsx:91
+#: src/routes/accounting/journal-entries.tsx:97
 msgid "Journal Entries"
 msgstr "Écritures"
 
@@ -4414,7 +4414,7 @@ msgstr "Remboursement de crédit"
 msgid "Loan sale"
 msgstr "Vente à crédit"
 
-#: src/components/cash-book/use-cash-book.ts:703
+#: src/components/cash-book/use-cash-book.ts:716
 msgid "Loan sale recorded"
 msgstr "Vente à crédit enregistrée"
 
@@ -4579,8 +4579,8 @@ msgid "Message"
 msgstr "Message"
 
 #: src/components/cash-book/loan-register.tsx:368
-#: src/components/payments/payment-panel.tsx:329
-#: src/components/payments/payment-panel.tsx:416
+#: src/components/payments/payment-panel.tsx:354
+#: src/components/payments/payment-panel.tsx:441
 #: src/routes/cash-book.tsx:954
 #: src/routes/settings/activity-changes.ts:279
 msgid "Method"
@@ -4799,7 +4799,7 @@ msgstr "Nouvelle facture"
 msgid "New journal"
 msgstr "Nouveau journal"
 
-#: src/routes/accounting/journal-entries.tsx:117
+#: src/routes/accounting/journal-entries.tsx:123
 #: src/routes/accounting/journal-entries/details.tsx:183
 msgid "New journal entry"
 msgstr "Nouvelle écriture"
@@ -4916,7 +4916,7 @@ msgstr "Prochaine exécution : {nextRunLabel}"
 #: src/components/imports/form.tsx:403
 #: src/components/imports/form.tsx:488
 #: src/components/payment-terms/form.tsx:100
-#: src/components/payments/payment-panel.tsx:457
+#: src/components/payments/payment-panel.tsx:482
 #: src/components/product-families/form.tsx:101
 #: src/components/products/form.tsx:427
 #: src/components/tax-rates/form.tsx:148
@@ -4931,7 +4931,7 @@ msgstr "Prochaine exécution : {nextRunLabel}"
 #: src/routes/inbound-deliveries/details.tsx:581
 #: src/routes/inbound-deliveries/details.tsx:595
 #: src/routes/incoming-invoices/details.tsx:716
-#: src/routes/inventory.tsx:637
+#: src/routes/inventory.tsx:670
 #: src/routes/invoices/details.tsx:1120
 #: src/routes/invoices/index.tsx:222
 #: src/routes/orders/details.tsx:567
@@ -4959,8 +4959,8 @@ msgid "No activity in this range"
 msgstr "Aucune activité sur cette période"
 
 #: src/components/cash-book/counter.tsx:362
-#: src/components/cash-book/use-cash-book.ts:663
-#: src/components/cash-book/use-cash-book.ts:761
+#: src/components/cash-book/use-cash-book.ts:676
+#: src/components/cash-book/use-cash-book.ts:774
 #: src/routes/cash-book.tsx:261
 msgid "No cash register account configured — set defaultCashRegisterAccountId in Organization settings → Accounting before recording a sale with an amount received"
 msgstr "Aucun compte de caisse configuré — définissez defaultCashRegisterAccountId dans les paramètres de l'organisation → Comptabilité avant d'enregistrer une vente avec un montant reçu"
@@ -5140,7 +5140,7 @@ msgstr "Sans versement depuis {STALE_AFTER_DAYS} j et plus ({0})"
 msgid "No payment since the sale, {0} days ago."
 msgstr "Aucun versement depuis la vente, il y a {0} jours."
 
-#: src/components/payments/payment-panel.tsx:407
+#: src/components/payments/payment-panel.tsx:432
 msgid "No payments recorded yet"
 msgstr "Aucun paiement enregistré pour le moment"
 
@@ -5173,11 +5173,11 @@ msgstr "Aucun ordre de production ne correspond à vos filtres"
 msgid "No production orders yet"
 msgstr "Aucun ordre de fabrication pour le moment"
 
-#: src/routes/inventory.tsx:321
+#: src/routes/inventory.tsx:348
 msgid "No products are tracking stock yet"
 msgstr "Aucun produit ne suit encore le stock"
 
-#: src/routes/inventory.tsx:383
+#: src/routes/inventory.tsx:416
 #: src/routes/products.tsx:264
 #: src/routes/products.tsx:669
 msgid "No products match your filters"
@@ -5345,14 +5345,14 @@ msgstr "Non suivis"
 
 #: src/components/cash-book/modals.tsx:161
 #: src/components/stock/movement-form.tsx:275
-#: src/routes/inventory.tsx:617
+#: src/routes/inventory.tsx:650
 msgid "Note"
 msgstr "Note"
 
 #: src/components/imports/form.tsx:385
 #: src/components/imports/form.tsx:386
 #: src/components/invoices/pdf.tsx:353
-#: src/components/payments/payment-panel.tsx:375
+#: src/components/payments/payment-panel.tsx:400
 #: src/routes/deliveries/details.tsx:426
 #: src/routes/imports.tsx:265
 #: src/routes/inbound-deliveries/details.tsx:496
@@ -5408,11 +5408,11 @@ msgstr "Numérotation"
 msgid "numbering setting(s)"
 msgstr "paramètre(s) de numérotation"
 
-#: src/routes/settings/document-numbering.tsx:239
+#: src/routes/settings/document-numbering.tsx:244
 msgid "Numbering settings saved"
 msgstr "Paramètres de numérotation enregistrés"
 
-#: src/routes/inventory.tsx:420
+#: src/routes/inventory.tsx:453
 #: src/routes/production-orders/details.tsx:348
 #: src/routes/production-orders/details.tsx:636
 msgid "On hand"
@@ -5461,7 +5461,7 @@ msgstr "Ouvrir dans l'écran Nomenclature"
 #~ msgstr "Factures ouvertes"
 
 #: src/components/cash-book/shared.tsx:219
-#: src/components/cash-book/use-cash-book.ts:560
+#: src/components/cash-book/use-cash-book.ts:573
 msgid "Open loan"
 msgstr "Crédit en cours"
 
@@ -5694,7 +5694,7 @@ msgstr "Notre référence"
 #: src/components/dashboard/till-panel.tsx:87
 #: src/routes/accounting/reports/daily-cash-movements.tsx:222
 #: src/routes/cash-book.tsx:570
-#: src/routes/inventory.tsx:50
+#: src/routes/inventory.tsx:51
 msgid "Out"
 msgstr "Sortie"
 
@@ -5815,7 +5815,7 @@ msgstr "Orientation de la page"
 #: src/components/cash-book/loan-register.tsx:194
 #: src/components/cash-book/loan-register.tsx:272
 #: src/components/cash-book/modals.tsx:201
-#: src/components/payments/payment-panel.tsx:393
+#: src/components/payments/payment-panel.tsx:418
 #: src/routes/cash-book.tsx:831
 #: src/routes/settings/activity-changes.ts:363
 #: src/routes/settings/loan-import.tsx:298
@@ -5904,13 +5904,13 @@ msgstr "Historique des paiements"
 msgid "Payment method"
 msgstr "Méthode de paiement"
 
-#: src/components/cash-book/use-cash-book.ts:783
-#: src/components/payments/payment-panel.tsx:285
+#: src/components/cash-book/use-cash-book.ts:796
+#: src/components/payments/payment-panel.tsx:310
 #: src/routes/settings/activity.tsx:144
 msgid "Payment recorded"
 msgstr "Paiement enregistré"
 
-#: src/components/cash-book/use-cash-book.ts:782
+#: src/components/cash-book/use-cash-book.ts:795
 msgid "Payment recorded — loan fully settled"
 msgstr "Paiement enregistré — crédit entièrement réglé"
 
@@ -5967,7 +5967,7 @@ msgstr "Conditions de paiement"
 msgid "Payment terms (days)"
 msgstr "Délai de paiement (jours)"
 
-#: src/components/payments/payment-panel.tsx:251
+#: src/components/payments/payment-panel.tsx:276
 msgid "Payment voided"
 msgstr "Paiement annulé"
 
@@ -5975,7 +5975,7 @@ msgstr "Paiement annulé"
 msgid "payment(s)"
 msgstr "paiement(s)"
 
-#: src/components/payments/payment-panel.tsx:390
+#: src/components/payments/payment-panel.tsx:415
 msgid "Payments"
 msgstr "Paiements"
 
@@ -6041,7 +6041,7 @@ msgstr "Sélectionnez un produit fini ci-dessus pour définir sa nomenclature."
 msgid "Pick an account to see its daily movements."
 msgstr "Choisissez un compte pour voir ses mouvements quotidiens."
 
-#: src/components/cash-book/use-cash-book.ts:644
+#: src/components/cash-book/use-cash-book.ts:657
 msgid "Pick or create a customer first"
 msgstr "Sélectionnez ou créez d'abord un client"
 
@@ -6272,8 +6272,8 @@ msgstr "Problèmes"
 #: src/routes/accounting/reports/inventory-valuation.tsx:143
 #: src/routes/cash-book.tsx:784
 #: src/routes/cash-book.tsx:948
-#: src/routes/inventory.tsx:386
-#: src/routes/inventory.tsx:570
+#: src/routes/inventory.tsx:419
+#: src/routes/inventory.tsx:603
 #: src/routes/invoices/details.tsx:807
 #: src/routes/products.tsx:292
 #: src/routes/products.tsx:587
@@ -6355,7 +6355,7 @@ msgstr "Famille de produits mise à jour"
 msgid "product family(ies)"
 msgstr "famille(s) de produits"
 
-#: src/routes/inventory.tsx:191
+#: src/routes/inventory.tsx:201
 msgid "Product filter cleared — no longer matches the Stock levels filter above."
 msgstr "Filtre produit réinitialisé — ne correspond plus au filtre de niveaux de stock ci-dessus."
 
@@ -6561,7 +6561,7 @@ msgid "Quantities only (no unit cost needed)"
 msgstr "Quantités uniquement (aucun coût unitaire requis)"
 
 #: src/routes/accounting/reports/inventory-valuation.tsx:164
-#: src/routes/inventory.tsx:593
+#: src/routes/inventory.tsx:626
 #: src/routes/production-orders.tsx:159
 #: src/routes/production-orders/details.tsx:223
 #: src/routes/production-orders/details.tsx:587
@@ -6605,7 +6605,7 @@ msgid "Rate"
 msgstr "Taux"
 
 #: src/components/currency/currency-fields.tsx:118
-#: src/components/payments/payment-panel.tsx:502
+#: src/components/payments/payment-panel.tsx:527
 #: src/routes/invoices/details.tsx:673
 msgid "Rate date"
 msgstr "Date du taux"
@@ -6661,7 +6661,7 @@ msgctxt "document filter"
 msgid "Received"
 msgstr "Reçues"
 
-#: src/routes/inventory.tsx:464
+#: src/routes/inventory.tsx:497
 msgid "Recent movements"
 msgstr "Mouvements de stock récents"
 
@@ -6681,7 +6681,7 @@ msgstr "groupe(s) de rapprochement"
 #: src/components/cash-book/modals.tsx:104
 #: src/components/cash-book/modals.tsx:173
 #: src/components/mass-data/mass-data-excel-actions.tsx:165
-#: src/components/payments/payment-panel.tsx:315
+#: src/components/payments/payment-panel.tsx:340
 msgid "Record"
 msgstr "Enregistrer"
 
@@ -6695,13 +6695,13 @@ msgstr "Enregistrer la vente au comptant"
 msgid "Record loan sale"
 msgstr "Enregistrer la vente à crédit"
 
-#: src/routes/inventory.tsx:301
+#: src/routes/inventory.tsx:328
 msgid "Record movement"
 msgstr "Enregistrer le mouvement"
 
 #: src/components/cash-book/modals.tsx:168
-#: src/components/payments/payment-panel.tsx:310
-#: src/components/payments/payment-panel.tsx:471
+#: src/components/payments/payment-panel.tsx:335
+#: src/components/payments/payment-panel.tsx:496
 msgid "Record payment"
 msgstr "Enregistrer un paiement"
 
@@ -6716,15 +6716,15 @@ msgstr "Réf."
 #: src/components/cash-book/counter.tsx:440
 #: src/components/cash-book/loan-register.tsx:369
 #: src/components/cash-book/modals.tsx:253
-#: src/components/payments/payment-panel.tsx:372
-#: src/components/payments/payment-panel.tsx:429
+#: src/components/payments/payment-panel.tsx:397
+#: src/components/payments/payment-panel.tsx:454
 #: src/components/stock/movement-form.tsx:271
-#: src/routes/accounting/journal-entries.tsx:194
+#: src/routes/accounting/journal-entries.tsx:200
 #: src/routes/accounting/journal-entries/details.tsx:224
 #: src/routes/accounting/journal-entries/details.tsx:437
 #: src/routes/cash-book.tsx:428
 #: src/routes/cash-book.tsx:960
-#: src/routes/inventory.tsx:610
+#: src/routes/inventory.tsx:643
 #: src/routes/settings/activity-changes.ts:121
 msgid "Reference"
 msgstr "Référence"
@@ -7058,7 +7058,7 @@ msgstr "Prix de vente"
 msgid "Sale price excl. tax"
 msgstr "Prix de vente HT"
 
-#: src/components/cash-book/use-cash-book.ts:703
+#: src/components/cash-book/use-cash-book.ts:716
 msgid "Sale recorded"
 msgstr "Vente enregistrée"
 
@@ -7109,7 +7109,7 @@ msgstr "Période des ventes"
 #: src/routes/orders/details.tsx:614
 #: src/routes/purchase-orders/details.tsx:806
 #: src/routes/settings/backup.tsx:286
-#: src/routes/settings/document-numbering.tsx:285
+#: src/routes/settings/document-numbering.tsx:290
 #: src/routes/settings/invoice.tsx:248
 #: src/routes/settings/users.tsx:318
 msgid "Save"
@@ -7169,7 +7169,7 @@ msgstr "Rechercher par nom, numéro de mobile, IBAN ou numéro d'identité"
 msgid "Search countries"
 msgstr "Rechercher des pays"
 
-#: src/routes/inventory.tsx:359
+#: src/routes/inventory.tsx:388
 msgid "Search products"
 msgstr "Rechercher des produits"
 
@@ -7367,8 +7367,8 @@ msgstr "Services"
 
 #: src/components/cash-book/counter.tsx:375
 #: src/components/cash-book/modals.tsx:219
-#: src/components/cash-book/use-cash-book.ts:669
-#: src/components/cash-book/use-cash-book.ts:767
+#: src/components/cash-book/use-cash-book.ts:682
+#: src/components/cash-book/use-cash-book.ts:780
 #: src/routes/cash-book.tsx:269
 msgid "Set a default bank account in the organization's Accounting settings to take card or transfer payments."
 msgstr "Définissez un compte bancaire par défaut dans les paramètres comptables de l'organisation pour accepter les paiements par carte ou par virement."
@@ -7500,7 +7500,7 @@ msgstr "Code de compte numérique de style SKR03/SKR04 pour la colonne « Konto 
 
 #: src/routes/accounting/reports/inventory-valuation.tsx:156
 #: src/routes/bill-of-materials.tsx:253
-#: src/routes/inventory.tsx:398
+#: src/routes/inventory.tsx:431
 #: src/routes/products.tsx:750
 #: src/routes/settings/activity-changes.ts:293
 msgid "SKU"
@@ -7579,10 +7579,10 @@ msgid "State"
 msgstr "État"
 
 #: src/components/imports/form.tsx:470
-#: src/components/payments/payment-panel.tsx:435
+#: src/components/payments/payment-panel.tsx:460
 #: src/routes/accounting/fiscal-periods.tsx:209
 #: src/routes/accounting/fiscal-periods.tsx:278
-#: src/routes/accounting/journal-entries.tsx:202
+#: src/routes/accounting/journal-entries.tsx:208
 #: src/routes/deliveries.tsx:198
 #: src/routes/deliveries/details.tsx:401
 #: src/routes/inbound-deliveries.tsx:184
@@ -7638,11 +7638,11 @@ msgstr "Comptage de stock — manque détecté (soustraction)"
 msgid "Stock count — surplus found (add)"
 msgstr "Comptage de stock — surplus détecté (ajout)"
 
-#: src/routes/inventory.tsx:62
+#: src/routes/inventory.tsx:63
 msgid "Stock count (shortage)"
 msgstr "Comptage de stock (manque)"
 
-#: src/routes/inventory.tsx:56
+#: src/routes/inventory.tsx:57
 msgid "Stock count (surplus)"
 msgstr "Comptage de stock (surplus)"
 
@@ -7658,7 +7658,7 @@ msgstr "Le stock de ce produit n’est pas suivi."
 msgid "Stock isn't tracked for this product, so a production order has nothing to produce into."
 msgstr "Le stock n'est pas suivi pour ce produit : un ordre de fabrication n'aurait rien à alimenter."
 
-#: src/routes/inventory.tsx:334
+#: src/routes/inventory.tsx:361
 msgid "Stock levels"
 msgstr "Niveaux de stock"
 
@@ -7895,7 +7895,7 @@ msgstr "Le code pays ISO — détermine les formats de devise/date par défaut e
 msgid "The language the amount in words is printed in. Automatic uses French with the Tunisia layout and English otherwise. The templates' own labels don't change."
 msgstr "La langue dans laquelle le montant en lettres est imprimé. Automatique utilise le français avec la mise en page Tunisie et l'anglais sinon. Les libellés des modèles ne changent pas."
 
-#: src/routes/settings/document-numbering.tsx:254
+#: src/routes/settings/document-numbering.tsx:259
 msgid "The number format and next counter for each document type. Invoice numbering is configured separately under Invoice settings."
 msgstr "Le format du numéro et le prochain compteur pour chaque type de document. La numérotation des factures est configurée séparément dans les paramètres Facture."
 
@@ -7967,12 +7967,12 @@ msgstr "Cette écriture provient d'un document. Annulez-la depuis le document."
 #: src/components/line-items/table.tsx:356
 #: src/components/organizations/organization-edit-drawer.tsx:156
 #: src/components/payment-terms/form.tsx:126
-#: src/components/payments/payment-panel.tsx:323
-#: src/components/payments/payment-panel.tsx:331
-#: src/components/payments/payment-panel.tsx:346
-#: src/components/payments/payment-panel.tsx:360
-#: src/components/payments/payment-panel.tsx:495
-#: src/components/payments/payment-panel.tsx:504
+#: src/components/payments/payment-panel.tsx:348
+#: src/components/payments/payment-panel.tsx:356
+#: src/components/payments/payment-panel.tsx:371
+#: src/components/payments/payment-panel.tsx:385
+#: src/components/payments/payment-panel.tsx:520
+#: src/components/payments/payment-panel.tsx:529
 #: src/components/product-families/form.tsx:127
 #: src/components/units-of-measure/form.tsx:131
 #: src/routes/cash-book.tsx:281
@@ -8042,7 +8042,7 @@ msgstr "Ce produit est archivé : il est masqué dans les sélecteurs de produit
 msgid "This replaces the current recipe with v{0}'s components and quantities."
 msgstr "Cela remplace la recette actuelle par les composants et quantités de la v{0}."
 
-#: src/components/payments/payment-panel.tsx:454
+#: src/components/payments/payment-panel.tsx:479
 msgid "This reverses its journal entry and restores the balance due."
 msgstr "Cela annule son écriture comptable et rétablit le solde dû."
 
@@ -8132,7 +8132,7 @@ msgstr "Meilleurs produits"
 #: src/components/cash-book/counter.tsx:151
 #: src/components/invoices/pdf.tsx:305
 #: src/components/invoices/pdf.tsx:389
-#: src/components/payments/payment-panel.tsx:392
+#: src/components/payments/payment-panel.tsx:417
 #: src/routes/accounting/reports/ap-aging.tsx:61
 #: src/routes/accounting/reports/ap-aging.tsx:126
 #: src/routes/accounting/reports/ar-aging.tsx:61
@@ -8251,7 +8251,7 @@ msgstr "Tunisie"
 #: src/routes/accounting/chart-of-accounts.tsx:149
 #: src/routes/accounting/journals.tsx:112
 #: src/routes/cash-book.tsx:627
-#: src/routes/inventory.tsx:587
+#: src/routes/inventory.tsx:620
 #: src/routes/products.tsx:713
 #: src/routes/settings/activity-changes.ts:23
 #: src/routes/settings/loan-import.tsx:342
@@ -8430,7 +8430,7 @@ msgstr "Téléverser un modèle"
 msgid "Uploaded"
 msgstr "Téléversé"
 
-#: src/components/cash-book/use-cash-book.ts:583
+#: src/components/cash-book/use-cash-book.ts:596
 msgid "Use this customer"
 msgstr "Utiliser ce client"
 
@@ -8641,11 +8641,11 @@ msgstr "Consultation des mouvements passés en lecture seule. Revenez à aujourd
 msgid "Violet"
 msgstr "Violet"
 
-#: src/components/payments/payment-panel.tsx:460
+#: src/components/payments/payment-panel.tsx:485
 msgid "Void"
 msgstr "Annuler"
 
-#: src/components/payments/payment-panel.tsx:453
+#: src/components/payments/payment-panel.tsx:478
 msgid "Void this payment?"
 msgstr "Annuler ce paiement ?"
 
@@ -8772,7 +8772,7 @@ msgstr "Taux de retenue à la source"
 #: src/components/imports/form.tsx:402
 #: src/components/imports/form.tsx:487
 #: src/components/payment-terms/form.tsx:99
-#: src/components/payments/payment-panel.tsx:456
+#: src/components/payments/payment-panel.tsx:481
 #: src/components/product-families/form.tsx:100
 #: src/components/products/form.tsx:426
 #: src/components/tax-rates/form.tsx:147
@@ -8787,7 +8787,7 @@ msgstr "Taux de retenue à la source"
 #: src/routes/inbound-deliveries/details.tsx:580
 #: src/routes/inbound-deliveries/details.tsx:594
 #: src/routes/incoming-invoices/details.tsx:715
-#: src/routes/inventory.tsx:636
+#: src/routes/inventory.tsx:669
 #: src/routes/invoices/details.tsx:1119
 #: src/routes/invoices/index.tsx:221
 #: src/routes/orders/details.tsx:566
