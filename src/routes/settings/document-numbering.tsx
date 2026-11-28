@@ -176,7 +176,10 @@ function DocumentNumberingCard({ documentType, label }: { documentType: string; 
 function SettingsDocumentNumbering() {
   const [form] = Form.useForm<FormValues>();
   const organization = useAtomValue(organizationAtom);
-  const [loading, setLoading] = useState(true);
+  // Loading is derived from which organization the load settled for, rather
+  // than set to true inside the effect (react's set-state-in-effect rule).
+  // It starts true, so the form stays hidden until the first load settles.
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   // What the server reported the counter was when this page loaded. The
   // counter is only sent back on save if the user actually changed it —
@@ -189,11 +192,11 @@ function SettingsDocumentNumbering() {
   const canWrite = useCanWriteConfig("orgSettings");
 
   useEffect(() => {
-    if (!organization?.id) return;
-    setLoading(true);
+    const organizationId = organization?.id;
+    if (!organizationId) return;
     Promise.all(
       documentNumberTypes.map((documentType) =>
-        GetDocumentNumberSetting(organization.id, documentType),
+        GetDocumentNumberSetting(organizationId, documentType),
       ),
     )
       .then((settings) => {
@@ -211,9 +214,11 @@ function SettingsDocumentNumbering() {
           error instanceof Error ? error.message : t`Failed to load numbering settings`,
         );
       })
-      .finally(() => setLoading(false));
+      .finally(() => setLoadedFor(organizationId));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- form is stable
   }, [organization?.id]);
+
+  const loading = organization?.id ? loadedFor !== organization.id : true;
 
   if (isEmpty(organization)) return null;
 

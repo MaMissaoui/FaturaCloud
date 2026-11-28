@@ -270,7 +270,11 @@ export const useCashBook = ({ scopeLoanStatusToClient = true }: UseCashBookOptio
   };
 
   useEffect(() => {
-    refreshDailyMovement();
+    // Started from a promise callback: refreshDailyMovement sets the loading
+    // flag before its first await, so calling it synchronously here is the
+    // set-state-in-effect cascade the house rule forbids (src/CLAUDE.md,
+    // "Data loading").
+    void Promise.resolve().then(refreshDailyMovement);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [organizationId, registerAccountId, selectedDate.valueOf()]);
 
@@ -295,7 +299,9 @@ export const useCashBook = ({ scopeLoanStatusToClient = true }: UseCashBookOptio
   };
 
   useEffect(() => {
-    refreshLoanStatus();
+    // Promise callback, not a synchronous call: refreshLoanStatus sets its
+    // loading flag before the first await (set-state-in-effect).
+    void Promise.resolve().then(refreshLoanStatus);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [organizationId, loanStatusClientId]);
 
@@ -330,7 +336,9 @@ export const useCashBook = ({ scopeLoanStatusToClient = true }: UseCashBookOptio
   };
 
   useEffect(() => {
-    refreshPayments();
+    // Promise callback, not a synchronous call: refreshPayments sets its
+    // loading flag before the first await (set-state-in-effect).
+    void Promise.resolve().then(refreshPayments);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [organizationId, paymentScopeId]);
 
@@ -528,9 +536,14 @@ export const useCashBook = ({ scopeLoanStatusToClient = true }: UseCashBookOptio
   // by mouse hover, and read by Enter in `onSearch`. Reset whenever the query
   // changes so the arrows start from the top of the new list.
   const [activeResultIndex, setActiveResultIndex] = useState(-1);
-  useEffect(() => {
+  // Reset during render when the query changes, not in an effect (react's
+  // set-state-in-effect rule), so the arrows start from the top of the new
+  // list.
+  const [activeResultFor, setActiveResultFor] = useState(needle);
+  if (activeResultFor !== needle) {
+    setActiveResultFor(needle);
     setActiveResultIndex(-1);
-  }, [needle]);
+  }
 
   const onSearchKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (!visibleSearchResults.length) return;

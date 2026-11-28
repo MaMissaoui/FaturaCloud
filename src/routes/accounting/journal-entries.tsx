@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Button, Col, Row, Select, Table, Tag } from "antd";
 import type { TablePaginationConfig } from "antd";
 import type { SorterResult } from "antd/es/table/interface";
@@ -26,10 +25,10 @@ import {
 import type { JournalEntry } from "src/types/models";
 import { journalsAtom, setJournalsAtom } from "src/atoms/journal";
 import PageHeader from "src/components/page-header";
+import { useLoadOnPath } from "src/hooks/useLoadOnPath";
 
 const JournalEntries = () => {
   useLingui();
-  const location = useLocation();
   const navigate = useNavigate();
   const formatDate = useDateFormatter();
 
@@ -46,18 +45,20 @@ const JournalEntries = () => {
   };
   const journals = useAtomValue(journalsAtom);
   const setJournals = useSetAtom(setJournalsAtom);
-  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (location.pathname === "/accounting/journal-entries") {
+  // Re-runs on every location change while this page is shown (a navigate()
+  // back from the form refreshes the list) and when the journal/status
+  // filter, the page or the sort changes; the hook derives the loading flag
+  // from the load for the current location/deps instead of setting it inside
+  // an effect (react's set-state-in-effect rule).
+  const loading = useLoadOnPath(
+    "/accounting/journal-entries",
+    () => {
       setJournals();
-      setLoading(true);
-      setEntries().finally(() => setLoading(false));
-    }
-    // filters and paging are intentionally dependencies so changing the
-    // journal/status filter, the page or the sort re-fetches from the server.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location, setEntries, setJournals, filters, paging]);
+      return setEntries();
+    },
+    [filters.journalId, filters.status, paging.page, paging.pageSize, paging.sort, paging.order],
+  );
 
   const handleTableChange = (
     pagination: TablePaginationConfig,

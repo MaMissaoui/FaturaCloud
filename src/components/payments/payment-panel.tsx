@@ -158,39 +158,62 @@ const PaymentPanel: React.FC<PaymentPanelProps> = ({
   const dateFormat = useDatePickerFormat();
   const [rows, setRows] = useState<PaymentRow[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
-  const [loading, setLoading] = useState(false);
+  // Starts true: the mount effect's load runs without a synchronous
+  // setLoading (react's set-state-in-effect rule) — see loadPayments.
+  const [loading, setLoading] = useState(true);
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm();
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    try {
+  // loadPayments only settles state inside promise callbacks, so the mount
+  // effect can call it directly. refresh is for the handlers below, which
+  // show the history table's spinner straight away.
+  const loadPayments = useCallback(
+    () =>
       // One request: the endpoint returns each application with its payment
       // already joined in (db.DocumentPaymentApplication), so there is no
       // GetPayment per row.
-      const applications =
-        documentType === "invoice"
-          ? await GetInvoicePayments(documentId)
-          : await GetIncomingInvoicePayments(documentId);
-      setRows(
-        applications
-          .map((application) => ({ application, payment: application.payment }))
-          .sort((a, b) => b.payment.date - a.payment.date),
-      );
-    } catch (error) {
-      console.error("Failed to fetch payments:", error);
-      message.error(t`Failed to fetch payments`);
-    } finally {
-      setLoading(false);
-      setHasLoadedOnce(true);
-    }
-  }, [documentType, documentId, message]);
+      (documentType === "invoice"
+        ? GetInvoicePayments(documentId)
+        : GetIncomingInvoicePayments(documentId)
+      )
+        .then((applications) => {
+          setRows(
+            applications
+              .map((application) => ({ application, payment: application.payment }))
+              .sort((a, b) => b.payment.date - a.payment.date),
+          );
+        })
+        .catch((error) => {
+          console.error("Failed to fetch payments:", error);
+          message.error(t`Failed to fetch payments`);
+        })
+        .finally(() => {
+          setLoading(false);
+          setHasLoadedOnce(true);
+        }),
+    [documentType, documentId, message],
+  );
+
+  const refresh = useCallback(() => {
+    setLoading(true);
+    return loadPayments();
+  }, [loadPayments]);
+
+  // A different document is a different panel: put the spinner back during
+  // render, where the original effect's synchronous setLoading(true) ran, so
+  // the load below doesn't need to set state sync.
+  const documentKey = `${documentType}:${documentId}`;
+  const [shownFor, setShownFor] = useState(documentKey);
+  if (shownFor !== documentKey) {
+    setShownFor(documentKey);
+    setLoading(true);
+  }
 
   useEffect(() => {
-    refresh();
-  }, [refresh]);
+    loadPayments();
+  }, [loadPayments]);
 
   // Same blank/invalid-currency guard as formatCents (src/utils/currency.ts),
   // plus the organization's own decimal-places setting — see the prop's
@@ -233,9 +256,11 @@ const PaymentPanel: React.FC<PaymentPanelProps> = ({
   // "Record payment" button first — see the embedded prop's doc comment.
   // Deliberately keyed on hasLoadedOnce settling (not balanceDue), so this
   // fires exactly once and doesn't silently reopen the form later.
+  // openModal resets the form and opens the modal, so it runs from a promise
+  // callback rather than synchronously in the effect (set-state-in-effect).
   useEffect(() => {
     if (embedded && hasLoadedOnce && hasPostedEntry && balanceDue > 0) {
-      openModal();
+      void Promise.resolve().then(openModal);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [embedded, hasLoadedOnce]);
