@@ -72,9 +72,13 @@ rule. Production was not read.
 - **Any template change needs the Docker check** (build the image, render
   the PDF, look at it). Unit tests and opening the `.xlsx` are not enough.
 - **Phase 1 changes how cost is written.** Before merging it, run the
-  inventory valuation report (`/accounting/inventory-valuation`) on a copy
-  of production to see whether F211 has already opened a gap there. Ask the
-  owner before reading production.
+  inventory valuation report (`/accounting/inventory-valuation`) for each
+  `perpetual` organization on a copy of production, to see whether F211 has
+  already opened a gap there. Ask the owner before reading production.
+- **Phase 2 starts with an owner-approved count of `document_templates`
+  rows** by organization and type: an uploaded override that was derived
+  from the Tunisia layout keeps F206's duplicated rows after the embedded
+  templates are fixed.
 - **Never touch Société ELECTRO MISSAOUI.**
 - The exclusion lists of the 2026-09-19, 2026-09-24, v3.54, 2026-09-29,
   2026-10-11, 2026-10-17, 2026-10-23 and 2026-11-21 documents still bind,
@@ -128,8 +132,9 @@ Ordinary paths that send a `unitCost` the user didn't mean to set:
 - **The product drawer.** "Cost price" is always editable and always sent
   (`src/components/products/form.tsx:312`, `:636`). Its comment says a typed
   value "would be overwritten by the next receipt", but every stock-out
-  before that receipt books it. Saving a drawer opened before a receipt
-  also writes that receipt's old average back.
+  before that receipt books it. The drawer loads the product from the list
+  atom, not a fresh `GET` (`form.tsx:117-119`), so saving it after a receipt
+  posted elsewhere writes the old average back (code read).
 - **Archive and Restore** (OpenCode's K3). `archiveProductAtom` resends the
   list's copy of the product (`src/atoms/product.ts:82-92`), which can be
   stale by any number of receipts.
@@ -137,6 +142,9 @@ Ordinary paths that send a `unitCost` the user didn't mean to set:
   (`db/mass_data_products.go:15, 91`) and the import writes it back
   (`:175, 226`). Export, edit prices for a week, re-import: every stocked
   product's cost goes back to the export's.
+
+Only `perpetual` organizations are affected: under `quantity_only` no
+COGS posts.
 
 The rule this breaks is in `db/CLAUDE.md`: "Computed on read, never
 stored: … `products.unitCost`." In fact it is stored, and the stored copy
@@ -227,6 +235,11 @@ totals at `vatHeader` and skip `vatRepeat` (rows `vatHeader`,
 `vatHeader + 2`, …), or put the totals below the recap's last row. The
 engine already re-locates blocks after each expansion, so the second option
 is the more robust one. Regenerate the templates (`go run ./db/templates/gen`).
+
+An organization that downloaded a Tunisia template, customized it and
+uploaded it back (`document_templates`) keeps the old row layout. The
+regenerated templates don't reach it, so the owner has to re-export and
+re-upload those (see the Phase 2 instruction above).
 
 **Guard:** a test per Tunisia template that fills it with three tax lines
 and asserts every totals label appears exactly once (a generalized
@@ -344,7 +357,8 @@ digest), #596 (`modernc.org/sqlite` 1.63.0, `libc` 1.82.14, `memory`
 1.13.1) and #597 (actions), released **v3.74.5** (#599, tag and GitHub
 release; no migrations, schema stays `0111`). The image built for both
 platforms, and a dispatched `security.yml` run on it is green in all three
-jobs. **Production is exposed until v3.74.5 is deployed** (owner action
+jobs (`:latest` and `:3.74.5` share the digest `sha256:019c346b…`).
+**Production is exposed until v3.74.5 is deployed** (owner action
 through homelab-deploy).
 
 **Phase 4 (process), proposed:**
@@ -421,6 +435,11 @@ Each of these was a lead for this pass, examined and found sound:
 - **French, German and dark mode:** the sweeps ran with each, and
   screenshots confirm they applied.
 - **Source maps:** none in `dist/` after `pnpm build`, so none in the binary.
+- **API performance vs 10-17:** on Audit Retail, invoices 3.15 MB (344 KB
+  gzipped, 22 ms), payments 5.25 MB (661 KB, 83 ms), the unpaged journal
+  10.3 MB (1.0 MB, 61 ms), a 50-row journal page 25 KB, the Dashboard 114 KB
+  (143 ms). The same sizes as 10-17, compressed about 9×; no regression.
+  Invoices and payments are still returned whole (F176's accepted scope).
 - Nits, not filed: the order and PO screens sum their subtotal with float
   `qty * price` (`src/routes/orders/details.tsx:188`, `purchase-orders/details.tsx:271`).
   This predates 10-17, is display-only, and is rounded by `Intl`.
@@ -458,7 +477,8 @@ Each of these was a lead for this pass, examined and found sound:
 - **F213:** the extended details test with a USD payment in and out; the
   rows add up to the day's In/Out.
 - **F206:** the new per-template test fails on today's templates and
-  passes after the fix. In the image: the 3-rate discounted invoice and a
+  passes after the fix. The `document_templates` count is recorded and any
+  affected override re-uploaded. In the image: the 3-rate discounted invoice and a
   3-rate bill each show every totals label once. A 1-rate invoice is
   unchanged.
 - **F208:** `pdfinfo` reports `595 x 842 pts (A4)` for every document
