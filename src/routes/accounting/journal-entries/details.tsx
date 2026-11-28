@@ -365,6 +365,7 @@ const JournalEntryDetails = () => {
 
   return (
     <Card
+      className="card-head-wrap"
       title={
         <Space>
           <span>
