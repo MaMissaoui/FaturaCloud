@@ -73,6 +73,13 @@ type Product struct {
 	// Products list leave it out, while its documents and stock reports keep
 	// it. A new product is never archived.
 	IsArchived bool `db:"isArchived" json:"isArchived"`
+
+	// CostFromMovements is computed on read, never stored: true when the
+	// product has a costed inflow, so products.unitCost is the average
+	// recomputeAverageCostTx replays from the movements and UpdateProduct
+	// ignores any UnitCost sent with it (audit F211). Only GetProduct and
+	// GetProducts select it; any other read leaves it false.
+	CostFromMovements bool `db:"costFromMovements" json:"costFromMovements"`
 }
 
 type CreateProductRequest struct {
@@ -232,7 +239,7 @@ func (d *Database) GetProducts(organizationID string, opts ProductListOptions) (
 		direction = "DESC"
 	}
 
-	query := "SELECT p.* " + from + " " + where + " ORDER BY " + sortCol + " " + direction
+	query := "SELECT p.*, " + hasCostedInflowPredicate("p") + " AS costFromMovements " + from + " " + where + " ORDER BY " + sortCol + " " + direction
 	if opts.Limit > 0 {
 		query += " LIMIT ? OFFSET ?"
 		args = append(args, opts.Limit, opts.Offset)
@@ -248,7 +255,8 @@ func (d *Database) GetProducts(organizationID string, opts ProductListOptions) (
 func (d *Database) GetProduct(productID string) (*Product, error) {
 	var product Product
 	err := d.DB.Get(&product,
-		`SELECT * FROM products WHERE id = ? LIMIT 1`,
+		`SELECT p.*, `+hasCostedInflowPredicate("p")+` AS costFromMovements
+		 FROM products p WHERE p.id = ? LIMIT 1`,
 		productID,
 	)
 	if err != nil {
@@ -476,9 +484,20 @@ func (d *Database) UpdateProduct(productID string, updates UpdateProductRequest)
 		isArchived = *updates.IsArchived
 	}
 
+	// unitCost is the one column this full replace must not always write:
+	// once the product has a costed inflow, it is the weighted average
+	// recomputeAverageCostTx replays from the movements, and a typed or
+	// stale value written here would value the next stock-out at the wrong
+	// cost before the replay put the average back (audit F211). The CASE
+	// evaluates inside the UPDATE, so a receipt committing between the read
+	// above and this statement still can't be overwritten. With no costed
+	// inflow the typed cost is stored exactly as before — the manual-cost
+	// case recomputeAverageCostTx deliberately leaves alone.
 	_, err = d.DB.Exec(
 		`UPDATE products
-		 SET name = ?, description = ?, sku = ?, price = ?, unitCost = ?, unit = ?, unitOfMeasureId = ?, type = ?, category = ?, taxRateId = ?,
+		 SET name = ?, description = ?, sku = ?, price = ?,
+		     unitCost = CASE WHEN `+hasCostedInflowPredicate("products")+` THEN unitCost ELSE ? END,
+		     unit = ?, unitOfMeasureId = ?, type = ?, category = ?, taxRateId = ?,
 		     stockEnabled = ?, serialized = ?, revenueAccountId = ?, expenseAccountId = ?, familyId = ?, isArchived = ?
 		 WHERE id = ?`,
 		updates.Name, updates.Description, updates.SKU, updates.Price,

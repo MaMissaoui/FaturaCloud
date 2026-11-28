@@ -11,6 +11,20 @@ type costMovement struct {
 	UnitCost *int64  `db:"unitCost"`
 }
 
+// hasCostedInflowPredicate is a correlated EXISTS that is true when the
+// product named by alias has at least one costed inflow (quantity > 0 and a
+// unitCost) — the exact condition under which recomputeAverageCostTx owns
+// products.unitCost, leaving the column no longer the user's to type. It is
+// the one definition both UpdateProduct (which must not overwrite the
+// average, audit F211) and the costFromMovements read flag use.
+//
+// alias is one of this package's own table aliases ("products" in the
+// UPDATE, "p" in the list/detail reads), never request input.
+func hasCostedInflowPredicate(alias string) string {
+	return `EXISTS (SELECT 1 FROM stockMovements WHERE productId = ` + alias +
+		`.id AND quantity > 0 AND unitCost IS NOT NULL)`
+}
+
 // recomputeAverageCostTx derives a product's weighted-average unit cost by
 // replaying its whole movement history, and writes the result to
 // products.unitCost.

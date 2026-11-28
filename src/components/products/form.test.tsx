@@ -305,6 +305,35 @@ describe("ProductForm delete (F167)", () => {
   });
 });
 
+describe("ProductForm cost price (F211)", () => {
+  const costed = { ...finishedProduct, unitCost: 58957, costFromMovements: true };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(GetTaxRates).mockResolvedValue([]);
+    vi.mocked(GetAccounts).mockResolvedValue([]);
+    vi.mocked(GetUnitsOfMeasure).mockResolvedValue([]);
+    vi.mocked(GetProductFamilies).mockResolvedValue([]);
+    vi.mocked(GetProductBOM).mockResolvedValue([]);
+    vi.mocked(GetProductUsageCount).mockResolvedValue(0);
+  });
+
+  it("shows Cost price read-only once goods were received at a cost", async () => {
+    vi.mocked(GetProducts).mockResolvedValue({ data: [costed] } as never);
+    await renderProductForm(undefined, [costed]);
+
+    await waitFor(() => expect(screen.getByLabelText("Cost price")).toHaveValue("589.57"));
+    expect(screen.getByLabelText("Cost price")).toBeDisabled();
+  });
+
+  it("still lets the user type a cost before any costed receipt", async () => {
+    vi.mocked(GetProducts).mockResolvedValue({ data: [finishedProduct] } as never);
+    await renderProductForm(undefined, [finishedProduct]);
+
+    await waitFor(() => expect(screen.getByLabelText("Cost price")).toBeEnabled());
+  });
+});
+
 describe("ProductForm by role (F170)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
