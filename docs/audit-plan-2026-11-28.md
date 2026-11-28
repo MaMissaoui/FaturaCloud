@@ -84,6 +84,30 @@ rule. Production was not read.
   2026-10-11, 2026-10-17, 2026-10-23 and 2026-11-21 documents still bind,
   and so does this document's own list at the end.
 
+
+## Outcome (2026-11-28)
+
+The owner approved the phases the same day. Everything but F209 is fixed, released in **v3.75.0** and deployed to production, where `security.yml` is green.
+
+| #    | Fix                                                                                        |
+| ---- | ------------------------------------------------------------------------------------------ |
+| F206 | #605: Tunisia totals start below the VAT recap's repeat row                                |
+| F207 | v3.74.5 (#599); #602 opens or updates a `security` issue when the daily scan fails         |
+| F208 | #605: A4 in every template, and on uploaded overrides with no paper size                  |
+| F209 | Open: the owner's decision                                                                 |
+| F210 | #606                                                                                       |
+| F211 | #604: `UpdateProduct` keeps the replayed cost; Cost price is read-only once costed         |
+| F212 | #606                                                                                       |
+| F213 | #604                                                                                       |
+
+Also found and fixed while testing: the first page click on Journal Entries jumped back to page 1 (#603).
+
+**Production check** (that day's 04:00 automatic backup, read from a local copy that was then deleted):
+
+- No F211 gap. Ben Salah's valuation report shows a difference of 12,674.01 TND. A replay of every movement at the running average matches stock × cost within 8 cents, so all of the difference comes from 14 bill postings that send price variances to Inventory, by design (`db/CLAUDE.md`, bill lines; the open question in `docs/inventory-cogs-integration.md`). The report will keep showing it.
+- Atlas Moto holds no stock. ELECTRO MISSAOUI is quantity-only.
+- No `document_templates` overrides exist, so F206's fix reaches every organization.
+
 ---
 
 ## Severity overview
