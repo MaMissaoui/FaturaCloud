@@ -520,7 +520,7 @@ msgstr "Konto/Konten"
 
 #: src/components/organizations/organization-edit-drawer.tsx:591
 #: src/components/organizations/organization-members-panel.tsx:15
-#: src/components/products/form.tsx:790
+#: src/components/products/form.tsx:798
 #: src/components/tax-rates/form.tsx:261
 #: src/layouts/base.tsx:695
 msgid "Accounting"
@@ -1003,7 +1003,7 @@ msgstr "Balkendiagramm der Ausgaben nach Lieferant"
 msgid "Base"
 msgstr "Basis"
 
-#: src/components/products/form.tsx:664
+#: src/components/products/form.tsx:672
 msgid "Base unit of measure"
 msgstr "Basis-Maßeinheit"
 
@@ -1028,7 +1028,7 @@ msgid "Bill From"
 msgstr "Rechnung von"
 
 #: src/components/products/bom-editor-drawer.tsx:308
-#: src/components/products/form.tsx:735
+#: src/components/products/form.tsx:743
 #: src/layouts/base.tsx:686
 #: src/routes/bill-of-materials.tsx:193
 #: src/routes/bill-of-materials.tsx:465
@@ -1119,7 +1119,7 @@ msgstr "Unternehmen"
 msgid "Buyer reference"
 msgstr "Käuferreferenz"
 
-#: src/components/products/form.tsx:639
+#: src/components/products/form.tsx:645
 msgid "Calculated as a weighted average once goods are received at a cost."
 msgstr "Wird als gewichteter Durchschnitt berechnet, sobald Waren mit Kosten eingegangen sind."
 
@@ -1689,7 +1689,7 @@ msgstr "Wareneinsatzkonto"
 msgid "Cost of goods sold, recognized against inventory when a shipment ships."
 msgstr "Wareneinsatz, beim Versand einer Lieferung gegen den Bestand erfasst."
 
-#: src/components/products/form.tsx:637
+#: src/components/products/form.tsx:638
 msgid "Cost price"
 msgstr "Einkaufspreis"
 
@@ -1762,7 +1762,7 @@ msgid "Couldn't load the trial balance"
 msgstr "Die Summen- und Saldenliste konnte nicht geladen werden"
 
 #: src/components/products/bom-editor-drawer.tsx:361
-#: src/components/products/form.tsx:775
+#: src/components/products/form.tsx:783
 msgid "Couldn't load this bill of materials"
 msgstr "Diese Stückliste konnte nicht geladen werden"
 
@@ -2249,7 +2249,7 @@ msgstr "Standard-Konto für Bestandskorrekturen"
 msgid "Default revenue account"
 msgstr "Standard-Erlöskonto"
 
-#: src/components/products/form.tsx:717
+#: src/components/products/form.tsx:725
 msgid "Default tax rate"
 msgstr "Standard-Steuersatz"
 
@@ -2499,8 +2499,8 @@ msgstr "Lastschrift"
 msgid "Direction"
 msgstr "Richtung"
 
-#: src/components/products/form.tsx:691
-#: src/components/products/form.tsx:756
+#: src/components/products/form.tsx:699
+#: src/components/products/form.tsx:764
 msgid "Discard and continue"
 msgstr "Verwerfen und fortfahren"
 
@@ -2961,7 +2961,7 @@ msgid "Expense"
 msgstr "Aufwand"
 
 #: src/components/cash-book/modals.tsx:145
-#: src/components/products/form.tsx:814
+#: src/components/products/form.tsx:822
 #: src/routes/settings/activity-changes.ts:215
 #: src/routes/settings/activity-changes.ts:311
 msgid "Expense account"
@@ -3343,7 +3343,7 @@ msgstr "Fehler beim Aktualisieren des Benutzers"
 msgid "Failed to void payment"
 msgstr "Zahlung konnte nicht storniert werden"
 
-#: src/components/products/form.tsx:706
+#: src/components/products/form.tsx:714
 #: src/routes/products.tsx:746
 msgid "Family"
 msgstr "Familie"
@@ -4322,8 +4322,8 @@ msgstr "Leer lassen, um die Kundenadresse zu verwenden"
 msgid "Leave blank to use organization address"
 msgstr "Leer lassen, um die Adresse der Organisation zu verwenden"
 
-#: src/components/products/form.tsx:689
-#: src/components/products/form.tsx:754
+#: src/components/products/form.tsx:697
+#: src/components/products/form.tsx:762
 msgid "Leave without saving?"
 msgstr "Ohne Speichern verlassen?"
 
@@ -4462,7 +4462,7 @@ msgstr "Kunden verwalten"
 msgid "Manage payment terms"
 msgstr "Zahlungsbedingungen verwalten"
 
-#: src/components/products/form.tsx:697
+#: src/components/products/form.tsx:705
 msgid "Manage units of measure"
 msgstr "Maßeinheiten verwalten"
 
@@ -4471,7 +4471,7 @@ msgstr "Maßeinheiten verwalten"
 msgid "Manage vendors"
 msgstr "Lieferanten verwalten"
 
-#: src/components/products/form.tsx:690
+#: src/components/products/form.tsx:698
 msgid "Managing units of measure closes this product and discards your unsaved changes."
 msgstr "Das Verwalten der Mengeneinheiten schließt dieses Produkt und verwirft Ihre nicht gespeicherten Änderungen."
 
@@ -5452,7 +5452,7 @@ msgstr "Offen"
 msgid "Open Cash Book"
 msgstr "Kassenbuch öffnen"
 
-#: src/components/products/form.tsx:765
+#: src/components/products/form.tsx:773
 msgid "Open in Bill of Materials screen"
 msgstr "In der Stücklisten-Ansicht öffnen"
 
@@ -5498,7 +5498,7 @@ msgstr "Anfangssaldo"
 msgid "Opening balance"
 msgstr "Anfangssaldo"
 
-#: src/components/products/form.tsx:755
+#: src/components/products/form.tsx:763
 msgid "Opening the Bill of Materials screen closes this product and discards your unsaved changes."
 msgstr "Das Öffnen der Stücklistenansicht schließt dieses Produkt und verwirft deine nicht gespeicherten Änderungen."
 
@@ -5647,8 +5647,8 @@ msgstr "Organisation-Erstellung fehlgeschlagen"
 msgid "Organization data"
 msgstr "Organisationsdaten"
 
-#: src/components/products/form.tsx:805
-#: src/components/products/form.tsx:825
+#: src/components/products/form.tsx:813
+#: src/components/products/form.tsx:833
 msgid "Organization default"
 msgstr "Standard der Organisation"
 
@@ -5781,11 +5781,11 @@ msgstr "Übersteuerung"
 msgid "Override reason"
 msgstr "Begründung der Übersteuerung"
 
-#: src/components/products/form.tsx:816
+#: src/components/products/form.tsx:824
 msgid "Overrides the organization's default expense account on a vendor bill line."
 msgstr "Überschreibt das Standard-Aufwandskonto der Organisation für eine Position auf einer Lieferantenrechnung."
 
-#: src/components/products/form.tsx:797
+#: src/components/products/form.tsx:805
 msgid "Overrides the organization's default revenue account on a sales invoice line."
 msgstr "Überschreibt das Standard-Erlöskonto der Organisation für eine Position auf einer Ausgangsrechnung."
 
@@ -6283,7 +6283,7 @@ msgstr "Probleme"
 msgid "Product"
 msgstr "Produkt"
 
-#: src/atoms/product.ts:91
+#: src/atoms/product.ts:92
 msgid "Product archived"
 msgstr "Produkt archiviert"
 
@@ -6291,11 +6291,11 @@ msgstr "Produkt archiviert"
 msgid "Product code is required"
 msgstr "Produktcode ist erforderlich"
 
-#: src/atoms/product.ts:99
+#: src/atoms/product.ts:100
 msgid "Product could not be archived"
 msgstr "Produkt konnte nicht archiviert werden"
 
-#: src/atoms/product.ts:100
+#: src/atoms/product.ts:101
 msgid "Product could not be restored"
 msgstr "Produkt konnte nicht wiederhergestellt werden"
 
@@ -6307,12 +6307,12 @@ msgstr "Produkt erstellt"
 msgid "Product creation failed"
 msgstr "Produkt-Erstellung fehlgeschlagen"
 
-#: src/atoms/product.ts:116
+#: src/atoms/product.ts:117
 msgid "Product deleted"
 msgstr "Produkt gelöscht"
 
-#: src/atoms/product.ts:118
-#: src/atoms/product.ts:123
+#: src/atoms/product.ts:119
+#: src/atoms/product.ts:124
 msgid "Product deletion failed"
 msgstr "Produkt-Löschung fehlgeschlagen"
 
@@ -6363,7 +6363,7 @@ msgstr "Produktfilter zurückgesetzt — entspricht nicht mehr dem obigen Lagerb
 msgid "Product or service name"
 msgstr "Produkt- oder Dienstleistungsname"
 
-#: src/atoms/product.ts:91
+#: src/atoms/product.ts:92
 msgid "Product restored"
 msgstr "Produkt wiederhergestellt"
 
@@ -6955,7 +6955,7 @@ msgstr "Umsatz"
 #~ msgid "Revenue (selected period)"
 #~ msgstr "Umsatz (gewählter Zeitraum)"
 
-#: src/components/products/form.tsx:795
+#: src/components/products/form.tsx:803
 #: src/routes/settings/activity-changes.ts:213
 #: src/routes/settings/activity-changes.ts:309
 msgid "Revenue account"
@@ -7200,7 +7200,7 @@ msgstr "Wählen Sie einen Kunden, um seine offenen Beträge und letzten Aktivit�
 msgid "Select a country"
 msgstr "Land auswählen"
 
-#: src/components/products/form.tsx:710
+#: src/components/products/form.tsx:718
 msgid "Select a family"
 msgstr "Familie auswählen"
 
@@ -7238,7 +7238,7 @@ msgstr "Produkt auswählen"
 msgid "Select a product to see its stock, margin and latest movements."
 msgstr "Wählen Sie ein Produkt, um Bestand, Marge und letzte Bewegungen zu sehen."
 
-#: src/components/products/form.tsx:668
+#: src/components/products/form.tsx:676
 msgid "Select a unit of measure"
 msgstr "Maßeinheit auswählen"
 
@@ -7288,7 +7288,7 @@ msgstr "Produkt auswählen"
 msgid "Select serial numbers to ship"
 msgstr "Zu versendende Seriennummern auswählen"
 
-#: src/components/products/form.tsx:718
+#: src/components/products/form.tsx:726
 #: src/routes/invoices/details.tsx:944
 msgid "Select tax rate"
 msgstr "Steuersatz auswählen"
@@ -7605,8 +7605,8 @@ msgstr "Status"
 msgid "Status flow"
 msgstr "Statusablauf"
 
-#: src/components/products/form.tsx:692
-#: src/components/products/form.tsx:757
+#: src/components/products/form.tsx:700
+#: src/components/products/form.tsx:765
 msgid "Stay here"
 msgstr "Hier bleiben"
 
@@ -7927,7 +7927,7 @@ msgstr "Die physische Kasse, die der Kontostand im Kassenbuch-Bildschirm und der
 msgid "The recipe could not be loaded."
 msgstr "Die Rezeptur konnte nicht geladen werden."
 
-#: src/components/products/form.tsx:777
+#: src/components/products/form.tsx:785
 msgid "The recipe is unknown, so saving this product won't change it. Reopen the product to try again."
 msgstr "Das Rezept ist unbekannt, daher wird es beim Speichern dieses Produkts nicht geändert. Öffne das Produkt erneut, um es zu versuchen."
 
@@ -7943,6 +7943,10 @@ msgstr "Die Lagerbewegungen konnten nicht geladen werden."
 #: src/routes/organizations/new.tsx:182
 msgid "The time zone this organization works in. Exported documents, accounting exports, document numbers and the Cash Book's daily totals use it to decide which day a date falls on."
 msgstr "Die Zeitzone, in der diese Organisation arbeitet. Exportierte Dokumente, Buchhaltungsexporte, Belegnummern und die Tagessummen im Kassenbuch bestimmen damit, auf welchen Tag ein Datum fällt."
+
+#: src/components/products/form.tsx:641
+msgid "The weighted average of the goods received at a cost, so it can't be typed."
+msgstr "Der gewichtete Durchschnitt der zu Einkaufspreisen eingegangenen Ware – er kann nicht eingegeben werden."
 
 #: src/routes/settings/loan-import.tsx:261
 msgid "There is nothing new to import in this file."

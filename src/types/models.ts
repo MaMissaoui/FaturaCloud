@@ -48,6 +48,11 @@ export interface Product {
   // F167). Pickers leave it out (ProductSelectCell) or offer it disabled;
   // saved documents and stock reports keep it.
   isArchived?: boolean;
+  // Computed on read (never stored): true once the product has a costed
+  // inflow, so unitCost is the weighted average replayed from the stock
+  // movements and the server ignores any unitCost sent with a save (audit
+  // F211). The drawer shows its Cost price read-only then.
+  costFromMovements?: boolean;
 }
 
 export interface BillOfMaterialsLine {

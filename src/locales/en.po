@@ -520,7 +520,7 @@ msgstr "account(s)"
 
 #: src/components/organizations/organization-edit-drawer.tsx:591
 #: src/components/organizations/organization-members-panel.tsx:15
-#: src/components/products/form.tsx:790
+#: src/components/products/form.tsx:798
 #: src/components/tax-rates/form.tsx:261
 #: src/layouts/base.tsx:695
 msgid "Accounting"
@@ -1003,7 +1003,7 @@ msgstr "Bar chart showing spend by vendor"
 msgid "Base"
 msgstr "Base"
 
-#: src/components/products/form.tsx:664
+#: src/components/products/form.tsx:672
 msgid "Base unit of measure"
 msgstr "Base unit of measure"
 
@@ -1028,7 +1028,7 @@ msgid "Bill From"
 msgstr "Bill From"
 
 #: src/components/products/bom-editor-drawer.tsx:308
-#: src/components/products/form.tsx:735
+#: src/components/products/form.tsx:743
 #: src/layouts/base.tsx:686
 #: src/routes/bill-of-materials.tsx:193
 #: src/routes/bill-of-materials.tsx:465
@@ -1119,7 +1119,7 @@ msgstr "Businesses"
 msgid "Buyer reference"
 msgstr "Buyer reference"
 
-#: src/components/products/form.tsx:639
+#: src/components/products/form.tsx:645
 msgid "Calculated as a weighted average once goods are received at a cost."
 msgstr "Calculated as a weighted average once goods are received at a cost."
 
@@ -1689,7 +1689,7 @@ msgstr "Cost of goods sold account"
 msgid "Cost of goods sold, recognized against inventory when a shipment ships."
 msgstr "Cost of goods sold, recognized against inventory when a shipment ships."
 
-#: src/components/products/form.tsx:637
+#: src/components/products/form.tsx:638
 msgid "Cost price"
 msgstr "Cost price"
 
@@ -1762,7 +1762,7 @@ msgid "Couldn't load the trial balance"
 msgstr "Couldn't load the trial balance"
 
 #: src/components/products/bom-editor-drawer.tsx:361
-#: src/components/products/form.tsx:775
+#: src/components/products/form.tsx:783
 msgid "Couldn't load this bill of materials"
 msgstr "Couldn't load this bill of materials"
 
@@ -2249,7 +2249,7 @@ msgstr "Default inventory adjustment account"
 msgid "Default revenue account"
 msgstr "Default revenue account"
 
-#: src/components/products/form.tsx:717
+#: src/components/products/form.tsx:725
 msgid "Default tax rate"
 msgstr "Default tax rate"
 
@@ -2499,8 +2499,8 @@ msgstr "Direct debit"
 msgid "Direction"
 msgstr "Direction"
 
-#: src/components/products/form.tsx:691
-#: src/components/products/form.tsx:756
+#: src/components/products/form.tsx:699
+#: src/components/products/form.tsx:764
 msgid "Discard and continue"
 msgstr "Discard and continue"
 
@@ -2961,7 +2961,7 @@ msgid "Expense"
 msgstr "Expense"
 
 #: src/components/cash-book/modals.tsx:145
-#: src/components/products/form.tsx:814
+#: src/components/products/form.tsx:822
 #: src/routes/settings/activity-changes.ts:215
 #: src/routes/settings/activity-changes.ts:311
 msgid "Expense account"
@@ -3343,7 +3343,7 @@ msgstr "Failed to update user"
 msgid "Failed to void payment"
 msgstr "Failed to void payment"
 
-#: src/components/products/form.tsx:706
+#: src/components/products/form.tsx:714
 #: src/routes/products.tsx:746
 msgid "Family"
 msgstr "Family"
@@ -4318,8 +4318,8 @@ msgstr "Leave blank to use client address"
 msgid "Leave blank to use organization address"
 msgstr "Leave blank to use organization address"
 
-#: src/components/products/form.tsx:689
-#: src/components/products/form.tsx:754
+#: src/components/products/form.tsx:697
+#: src/components/products/form.tsx:762
 msgid "Leave without saving?"
 msgstr "Leave without saving?"
 
@@ -4458,7 +4458,7 @@ msgstr "Manage clients"
 msgid "Manage payment terms"
 msgstr "Manage payment terms"
 
-#: src/components/products/form.tsx:697
+#: src/components/products/form.tsx:705
 msgid "Manage units of measure"
 msgstr "Manage units of measure"
 
@@ -4467,7 +4467,7 @@ msgstr "Manage units of measure"
 msgid "Manage vendors"
 msgstr "Manage vendors"
 
-#: src/components/products/form.tsx:690
+#: src/components/products/form.tsx:698
 msgid "Managing units of measure closes this product and discards your unsaved changes."
 msgstr "Managing units of measure closes this product and discards your unsaved changes."
 
@@ -5448,7 +5448,7 @@ msgstr "Open"
 msgid "Open Cash Book"
 msgstr "Open Cash Book"
 
-#: src/components/products/form.tsx:765
+#: src/components/products/form.tsx:773
 msgid "Open in Bill of Materials screen"
 msgstr "Open in Bill of Materials screen"
 
@@ -5494,7 +5494,7 @@ msgstr "Opening"
 msgid "Opening balance"
 msgstr "Opening balance"
 
-#: src/components/products/form.tsx:755
+#: src/components/products/form.tsx:763
 msgid "Opening the Bill of Materials screen closes this product and discards your unsaved changes."
 msgstr "Opening the Bill of Materials screen closes this product and discards your unsaved changes."
 
@@ -5643,8 +5643,8 @@ msgstr "Organization creation failed"
 msgid "Organization data"
 msgstr "Organization data"
 
-#: src/components/products/form.tsx:805
-#: src/components/products/form.tsx:825
+#: src/components/products/form.tsx:813
+#: src/components/products/form.tsx:833
 msgid "Organization default"
 msgstr "Organization default"
 
@@ -5777,11 +5777,11 @@ msgstr "Override"
 msgid "Override reason"
 msgstr "Override reason"
 
-#: src/components/products/form.tsx:816
+#: src/components/products/form.tsx:824
 msgid "Overrides the organization's default expense account on a vendor bill line."
 msgstr "Overrides the organization's default expense account on a vendor bill line."
 
-#: src/components/products/form.tsx:797
+#: src/components/products/form.tsx:805
 msgid "Overrides the organization's default revenue account on a sales invoice line."
 msgstr "Overrides the organization's default revenue account on a sales invoice line."
 
@@ -6279,7 +6279,7 @@ msgstr "Problems"
 msgid "Product"
 msgstr "Product"
 
-#: src/atoms/product.ts:91
+#: src/atoms/product.ts:92
 msgid "Product archived"
 msgstr "Product archived"
 
@@ -6287,11 +6287,11 @@ msgstr "Product archived"
 msgid "Product code is required"
 msgstr "Product code is required"
 
-#: src/atoms/product.ts:99
+#: src/atoms/product.ts:100
 msgid "Product could not be archived"
 msgstr "Product could not be archived"
 
-#: src/atoms/product.ts:100
+#: src/atoms/product.ts:101
 msgid "Product could not be restored"
 msgstr "Product could not be restored"
 
@@ -6303,12 +6303,12 @@ msgstr "Product created"
 msgid "Product creation failed"
 msgstr "Product creation failed"
 
-#: src/atoms/product.ts:116
+#: src/atoms/product.ts:117
 msgid "Product deleted"
 msgstr "Product deleted"
 
-#: src/atoms/product.ts:118
-#: src/atoms/product.ts:123
+#: src/atoms/product.ts:119
+#: src/atoms/product.ts:124
 msgid "Product deletion failed"
 msgstr "Product deletion failed"
 
@@ -6359,7 +6359,7 @@ msgstr "Product filter cleared — no longer matches the Stock levels filter abo
 msgid "Product or service name"
 msgstr "Product or service name"
 
-#: src/atoms/product.ts:91
+#: src/atoms/product.ts:92
 msgid "Product restored"
 msgstr "Product restored"
 
@@ -6951,7 +6951,7 @@ msgstr "Revenue"
 #~ msgid "Revenue (selected period)"
 #~ msgstr "Revenue (selected period)"
 
-#: src/components/products/form.tsx:795
+#: src/components/products/form.tsx:803
 #: src/routes/settings/activity-changes.ts:213
 #: src/routes/settings/activity-changes.ts:309
 msgid "Revenue account"
@@ -7196,7 +7196,7 @@ msgstr "Select a client to see what they owe and their recent activity."
 msgid "Select a country"
 msgstr "Select a country"
 
-#: src/components/products/form.tsx:710
+#: src/components/products/form.tsx:718
 msgid "Select a family"
 msgstr "Select a family"
 
@@ -7234,7 +7234,7 @@ msgstr "Select a product"
 msgid "Select a product to see its stock, margin and latest movements."
 msgstr "Select a product to see its stock, margin and latest movements."
 
-#: src/components/products/form.tsx:668
+#: src/components/products/form.tsx:676
 msgid "Select a unit of measure"
 msgstr "Select a unit of measure"
 
@@ -7284,7 +7284,7 @@ msgstr "Select product"
 msgid "Select serial numbers to ship"
 msgstr "Select serial numbers to ship"
 
-#: src/components/products/form.tsx:718
+#: src/components/products/form.tsx:726
 #: src/routes/invoices/details.tsx:944
 msgid "Select tax rate"
 msgstr "Select tax rate"
@@ -7601,8 +7601,8 @@ msgstr "Status"
 msgid "Status flow"
 msgstr "Status flow"
 
-#: src/components/products/form.tsx:692
-#: src/components/products/form.tsx:757
+#: src/components/products/form.tsx:700
+#: src/components/products/form.tsx:765
 msgid "Stay here"
 msgstr "Stay here"
 
@@ -7923,7 +7923,7 @@ msgstr "The physical till the Cash Book screen's balance and daily movements rep
 msgid "The recipe could not be loaded."
 msgstr "The recipe could not be loaded."
 
-#: src/components/products/form.tsx:777
+#: src/components/products/form.tsx:785
 msgid "The recipe is unknown, so saving this product won't change it. Reopen the product to try again."
 msgstr "The recipe is unknown, so saving this product won't change it. Reopen the product to try again."
 
@@ -7939,6 +7939,10 @@ msgstr "The stock movements could not be loaded."
 #: src/routes/organizations/new.tsx:182
 msgid "The time zone this organization works in. Exported documents, accounting exports, document numbers and the Cash Book's daily totals use it to decide which day a date falls on."
 msgstr "The time zone this organization works in. Exported documents, accounting exports, document numbers and the Cash Book's daily totals use it to decide which day a date falls on."
+
+#: src/components/products/form.tsx:641
+msgid "The weighted average of the goods received at a cost, so it can't be typed."
+msgstr "The weighted average of the goods received at a cost, so it can't be typed."
 
 #: src/routes/settings/loan-import.tsx:261
 msgid "There is nothing new to import in this file."

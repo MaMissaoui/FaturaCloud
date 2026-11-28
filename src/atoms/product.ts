@@ -75,16 +75,17 @@ export const productAtom = atom(
 );
 
 // archiveProductAtom archives (or restores) a product: the way to retire one
-// that has history and so can't be deleted (audit F167). It resends the
-// stored product with the flag flipped, since the update is a full replace,
-// rather than whatever the drawer's form holds, so unsaved edits aren't
-// saved along the way. Returns whether it worked.
+// that has history and so can't be deleted (audit F167). It re-reads the
+// product first, since the update is a full replace: the list's copy can be
+// stale by any number of receipts or price/tax edits made elsewhere, and
+// resending it would write those old values back (audit F211). The fresh
+// copy with only the flag flipped means archiving changes nothing else.
+// Returns whether it worked.
 export const archiveProductAtom = atom(
   null,
   async (get, set, { productId, archived }: { productId: string; archived: boolean }) => {
-    const stored = get(productsAtom).find((p) => p.id === productId);
-    if (!stored) return false;
     try {
+      const stored = await GetProduct(productId);
       const updated = await UpdateProduct(productId, { ...stored, isArchived: archived });
       const merged = keyBy([...get(productsAtom), updated], "id");
       set(productsAtom, orderBy(map(merged), "name", "asc"));

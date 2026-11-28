@@ -627,18 +627,25 @@ const ProductForm = () => {
                   />
                 </Form.Item>
               </Col>
-              {/* Once goods are received at a cost, this becomes a weighted
-                  average recomputed from the stock movement history —
-                  anything typed here would be overwritten by the next
-                  receipt. Until then it's the user's own figure. */}
+              {/* Once goods are received at a cost, the server treats this as
+                  a weighted average replayed from the stock movement history
+                  and ignores anything sent here (audit F211) — so it is
+                  read-only for such a product. Until then it's the user's
+                  own figure. */}
               <Col xs={24} md={12}>
                 <Form.Item
                   name="unitCost"
                   label={<Trans>Cost price</Trans>}
                   tooltip={
-                    <Trans>
-                      Calculated as a weighted average once goods are received at a cost.
-                    </Trans>
+                    product?.costFromMovements ? (
+                      <Trans>
+                        The weighted average of the goods received at a cost, so it can't be typed.
+                      </Trans>
+                    ) : (
+                      <Trans>
+                        Calculated as a weighted average once goods are received at a cost.
+                      </Trans>
+                    )
                   }
                 >
                   <NumberInput
@@ -647,6 +654,7 @@ const ProductForm = () => {
                     step={0.01}
                     style={{ width: "100%" }}
                     placeholder="0.00"
+                    disabled={!canWrite || !!product?.costFromMovements}
                   />
                 </Form.Item>
               </Col>
