@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Product, StockMovement } from "src/types/models";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import {
   Alert,
   App,
@@ -36,6 +36,7 @@ import MassDataExcelActions from "src/components/mass-data/mass-data-excel-actio
 import { numberFormatLocale } from "src/utils/currencies";
 import { useDateTimeFormatter } from "src/utils/date";
 import { unitLabel } from "src/utils/units";
+import { useLoadOnPath } from "src/hooks/useLoadOnPath";
 
 const movementTypeTag = (type: string) => {
   if (type === "in")
@@ -88,11 +89,24 @@ const formatSignedQty = (qty: number, locale: string) =>
 
 const DEFAULT_PAGE_SIZE = 50;
 
+// The "does this product survive the Stock levels category/search filter"
+// test, shared by the filtered list (which builds the Recent movements
+// product picker's options) and the handler that clears a selection the
+// filter no longer includes.
+const matchesStockFilter = (product: Product, category: string | null, search: string) => {
+  if (category && product.category !== category) return false;
+  if (!search) return true;
+  const needle = search.toLowerCase();
+  return (
+    product.name.toLowerCase().includes(needle) ||
+    (product.sku ?? "").toLowerCase().includes(needle)
+  );
+};
+
 const Inventory = () => {
   const { i18n } = useLingui();
   const { token } = theme.useToken();
   const { message } = App.useApp();
-  const location = useLocation();
   const organizationId = useAtomValue(organizationIdAtom);
   const organization = useAtomValue(organizationAtom);
   const products = useAtomValue(productsAtom);
@@ -108,11 +122,6 @@ const Inventory = () => {
   const [movements, setMovements] = useState<StockMovement[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
-  // Starts true — productsAtom is [] until the fetch below resolves, and
-  // without tracking this separately the "No products are tracking stock
-  // yet" empty state flashed falsely during that window on every cold
-  // load/navigation, for organizations that do have tracked products.
-  const [productsLoading, setProductsLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [productFilter, setProductFilter] = useState<string | null>(null);
@@ -135,6 +144,9 @@ const Inventory = () => {
   const [stockPageSize, setStockPageSize] = useState(25);
   const [sortField, setSortField] = useState<string | undefined>(undefined);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc" | undefined>(undefined);
+  // Bumping this reloads both tables after an import — the same requests the
+  // effect used to fire from the import handler, through the load hook below.
+  const [reloadNonce, setReloadNonce] = useState(0);
 
   // Guards against an in-flight earlier request overwriting a newer one.
   const requestIdRef = useRef(0);
@@ -164,15 +176,7 @@ const Inventory = () => {
   // excludes — see the reconciling effect right below for what happens
   // when a change here would otherwise strand a stale selection there.
   const filteredTrackedProducts = useMemo(
-    () =>
-      trackedProducts.filter((p) => {
-        if (categoryFilter && p.category !== categoryFilter) return false;
-        if (!stockSearch) return true;
-        const needle = stockSearch.toLowerCase();
-        return (
-          p.name.toLowerCase().includes(needle) || (p.sku ?? "").toLowerCase().includes(needle)
-        );
-      }),
+    () => trackedProducts.filter((p) => matchesStockFilter(p, categoryFilter, stockSearch)),
     [trackedProducts, categoryFilter, stockSearch],
   );
 
@@ -183,19 +187,29 @@ const Inventory = () => {
   // a stale productId with the new category/search and silently returns
   // nothing. Surfaced with a toast — silently emptying a filter someone
   // just set is exactly the "looked broken" trap this page's filters have
-  // hit before, just from the other direction.
-  useEffect(() => {
-    if (productFilter && !filteredTrackedProducts.some((p) => p.id === productFilter)) {
-      setProductFilter(null);
-      setPage(1);
-      message.info(t`Product filter cleared — no longer matches the Stock levels filter above.`);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categoryFilter, stockSearch]);
+  // hit before, just from the other direction. Called from the two filter
+  // handlers (the event that caused the change) rather than from an effect
+  // keyed on those filters, which the set-state-in-effect rule forbids.
+  const pruneProductFilter = (category: string | null, search: string) => {
+    if (!productFilter) return;
+    const stillListed = trackedProducts.some(
+      (p) => p.id === productFilter && matchesStockFilter(p, category, search),
+    );
+    if (stillListed) return;
+    setProductFilter(null);
+    setPage(1);
+    message.info(t`Product filter cleared — no longer matches the Stock levels filter above.`);
+  };
 
-  useEffect(() => {
+  // Stock levels' own pagination resets to its first page when either filter
+  // changes. Adjusted during render when the key changes, not in an effect
+  // (react's set-state-in-effect rule).
+  const stockFilterKey = JSON.stringify([categoryFilter, stockSearch]);
+  const [stockPageFor, setStockPageFor] = useState(stockFilterKey);
+  if (stockPageFor !== stockFilterKey) {
+    setStockPageFor(stockFilterKey);
     setStockPage(1);
-  }, [categoryFilter, stockSearch]);
+  }
 
   const fetchMovements = useCallback(() => {
     if (!organizationId) return;
@@ -237,16 +251,33 @@ const Inventory = () => {
     message,
   ]);
 
-  useEffect(() => {
-    if (location.pathname === "/inventory") {
-      // Re-runs whenever `location` changes — including when MovementForm
-      // closes its drawer via navigate(), which is what refreshes this page
-      // after recording a movement without a dedicated callback prop.
-      setProductsLoading(true);
-      setProducts().finally(() => setProductsLoading(false));
+  // Re-runs whenever `location` changes — including when MovementForm
+  // closes its drawer via navigate(), which is what refreshes this page
+  // after recording a movement without a dedicated callback prop — and when
+  // the page or a filter changes. The hook derives the products spinner from
+  // the load for the current location/deps, so no effect sets it
+  // synchronously (react's set-state-in-effect rule); it starts true, so the
+  // "No products are tracking stock yet" empty state doesn't flash before
+  // the first fetch resolves.
+  const productsLoading = useLoadOnPath(
+    "/inventory",
+    () => {
       fetchMovements();
-    }
-  }, [location, fetchMovements, setProducts]);
+      return setProducts();
+    },
+    [
+      organizationId,
+      page,
+      pageSize,
+      productFilter,
+      categoryFilter,
+      movementTypeFilter,
+      referenceFilter,
+      sortField,
+      sortOrder,
+      reloadNonce,
+    ],
+  );
 
   const handleDelete = async (movement: StockMovement) => {
     const success = await deleteMovement({
@@ -289,11 +320,7 @@ const Inventory = () => {
                 resource="stock-movements"
                 filenamePrefix="stock-count"
                 summarize={(res) => t`${res.updated} adjusted, ${res.unchanged} unchanged`}
-                onImported={() => {
-                  setProductsLoading(true);
-                  setProducts().finally(() => setProductsLoading(false));
-                  fetchMovements();
-                }}
+                onImported={() => setReloadNonce((n) => n + 1)}
               />
             )}
             <Link to="/inventory" state={{ movementModal: true }}>
@@ -342,8 +369,10 @@ const Inventory = () => {
                   aria-label={t`Filter by product type`}
                   style={{ width: 180 }}
                   onChange={(val) => {
-                    setCategoryFilter(val ?? null);
+                    const next = val ?? null;
+                    setCategoryFilter(next);
                     setPage(1);
+                    pruneProductFilter(next, stockSearch);
                   }}
                   value={categoryFilter}
                 >
@@ -359,7 +388,11 @@ const Inventory = () => {
                   placeholder={t`Search products`}
                   style={{ width: 260 }}
                   value={stockSearch}
-                  onChange={(e) => setStockSearch(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setStockSearch(next);
+                    pruneProductFilter(categoryFilter, next);
+                  }}
                 />
               </Space>
             </Col>
