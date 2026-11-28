@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.75.0] - 2026-11-28
+
+No migrations: the schema stays at `0111`, so rolling back to 3.74.5 only means switching the image tag. Fixes from the 2026-11-28 audit (`docs/audit-plan-2026-11-28.md`).
+
+### Fixed
+- Saving a product no longer overwrites its weighted-average cost once goods have been received at a cost. The drawer, Archive/Restore or an Excel import could write a typed or stale cost back, and the next stock-out booked its COGS at that value; Cost price is now read-only for such products (F211, #604). Production's books were checked: no gap from this.
+- The Cash Book register drill-down shows foreign-currency payments in the register's currency, so its rows add up to the day's In/Out (F213, #604).
+- Tunisian invoices, bills and purchase orders print each totals line once. With several VAT rates, "Remise" (invoices) or "Total TVA" (bills, POs) was repeated once per rate (F206, #605). An organization that customized and re-uploaded a Tunisia template keeps the old rows until it re-exports and re-uploads it.
+- Document PDFs are A4 instead of US Letter. An uploaded template that sets its own paper size keeps it (F208, #605).
+- An invoice or document number format without `{number}` (or `{number:N}` for documents) is refused in Settings. Such a format used to let one invoice through and then block every invoice and Cash Book sale (F212, #606).
+- The first page click on Journal Entries works; it used to jump back to page 1 (#603).
+- A posted journal entry's header no longer overlaps at phone width (F210, #606).
+
+### Changed
+- A failed daily security scan opens or updates a GitHub issue labelled `security` (F207, #602).
+- oxlint 1.95, with the code it now flags reworked (#603).
+
 ## [3.74.5] - 2026-11-28
 
 No migrations: the schema stays at `0111`, so rolling back to 3.74.4 only means switching the image tag. **Security release: deploy it promptly.**
