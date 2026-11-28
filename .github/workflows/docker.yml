@@ -186,7 +186,7 @@ jobs:
       # per-platform children are pruned automatically once their manifest
       # list is gone.
       - name: Prune old GHCR image versions
-        uses: dataaxiom/ghcr-cleanup-action@d52806a0dc70b430571a37da1fde39733ffd640f # v1.2.2
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
           # Defaults to the repo name (FaturaCloud) — the actual package is
           # registered lowercase, so the default 404s against the registry API.
