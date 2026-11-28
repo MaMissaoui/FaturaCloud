@@ -478,7 +478,9 @@ func buildScalarPlaceholders(invoice Invoice, org Organization, client Client) m
 		netTaxable = 0
 	}
 
-	return map[string]string{
+	fiscalStampAmount := formatMoneyCents(invoice.FiscalStampAmount, currency, org.MinimumFractionDigits, org.CountryCode)
+
+	scalars := map[string]string{
 		"invoice.number":   invoice.Number,
 		"invoice.date":     formatOrgDate(invoice.Date, org.DateFormat, orgLocation(org.Timezone)),
 		"invoice.dueDate":  formatOptionalOrgDate(invoice.DueDate, org.DateFormat, orgLocation(org.Timezone)),
@@ -495,8 +497,10 @@ func buildScalarPlaceholders(invoice Invoice, org Organization, client Client) m
 		// Tunisia invoice support (see db/invoice.go's own comment on these
 		// three fields) — fiscalStampAmount is NOT NULL DEFAULT 0, so this is
 		// always a real amount, "0.00 EUR" for an organization that doesn't
-		// use it, same as every other always-present label on this template.
-		"invoice.fiscalStampAmount":  formatMoneyCents(invoice.FiscalStampAmount, currency, org.MinimumFractionDigits, org.CountryCode),
+		// use it. fiscalStampLine is the default layout's whole line, blank
+		// unless the stamp is enabled or non-zero (F209).
+		"invoice.fiscalStampAmount":  fiscalStampAmount,
+		"invoice.fiscalStampLine":    fiscalStampLine(org, invoice, fiscalStampAmount),
 		"invoice.withholdingTaxLine": withholdingTaxLine,
 		// The whole amount-in-words sentence ("Arrêtée la présente facture à
 		// la somme de …" in French) in the organization's document language,
@@ -520,6 +524,7 @@ func buildScalarPlaceholders(invoice Invoice, org Organization, client Client) m
 
 		"client.name":           derefString(client.Name),
 		"client.vatin":          derefString(client.Vatin),
+		"client.taxIdLine":      counterpartyTaxIDLine(org, client.Vatin),
 		"client.identityNumber": derefString(client.IdentityNumber),
 		"client.address":        derefString(client.Address),
 		"client.addressLine":    clientAddressLine(client),
@@ -532,6 +537,7 @@ func buildScalarPlaceholders(invoice Invoice, org Organization, client Client) m
 		"client.postalCode":     derefString(client.PostalCode),
 		"client.city":           derefString(client.City),
 	}
+	return addOrganizationLinePlaceholders(scalars, org)
 }
 
 // buildLineItemPlaceholders is the per-row namespace for the repeated line

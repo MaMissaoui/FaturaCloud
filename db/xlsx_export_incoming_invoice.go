@@ -115,7 +115,7 @@ func (d *Database) FetchIncomingInvoiceExportData(invoiceID string) (*IncomingIn
 // received, not one it issued) and no fiscal-stamp/withholding-tax fields
 // (those are Tunisia sales-invoice specific, with no incoming-invoice column).
 func buildIncomingInvoiceScalarPlaceholders(invoice IncomingInvoice, org Organization, vendor Vendor, currency string) map[string]string {
-	return map[string]string{
+	scalars := map[string]string{
 		"incomingInvoice.number":        invoice.VendorInvoiceNumber,
 		"incomingInvoice.date":          formatOrgDate(invoice.Date, org.DateFormat, orgLocation(org.Timezone)),
 		"incomingInvoice.dueDate":       formatOptionalOrgDate(invoice.DueDate, org.DateFormat, orgLocation(org.Timezone)),
@@ -141,13 +141,16 @@ func buildIncomingInvoiceScalarPlaceholders(invoice IncomingInvoice, org Organiz
 
 		"vendor.name":        derefString(vendor.Name),
 		"vendor.vatin":       derefString(vendor.Vatin),
+		"vendor.taxIdLine":   counterpartyTaxIDLine(org, vendor.Vatin),
 		"vendor.email":       firstEmail(vendor.Emails),
 		"vendor.phone":       derefString(vendor.Phone),
+		"vendor.contactLine": joinNonEmpty(" | ", firstEmail(vendor.Emails), derefString(vendor.Phone)),
 		"vendor.street":      derefString(vendor.Street),
 		"vendor.houseNumber": derefString(vendor.HouseNumber),
 		"vendor.postalCode":  derefString(vendor.PostalCode),
 		"vendor.city":        derefString(vendor.City),
 	}
+	return addOrganizationLinePlaceholders(scalars, org)
 }
 
 // buildIncomingInvoiceLineItemPlaceholders is the per-row namespace for the

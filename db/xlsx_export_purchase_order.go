@@ -119,7 +119,7 @@ func (d *Database) FetchPurchaseOrderExportData(orderID string) (*PurchaseOrder,
 // buildScalarPlaceholders in xlsx_export.go for the invoice equivalent this
 // mirrors.
 func buildPurchaseOrderScalarPlaceholders(order PurchaseOrder, org Organization, vendor Vendor, currency string, subTotal, taxTotal, total int64) map[string]string {
-	return map[string]string{
+	scalars := map[string]string{
 		"purchaseOrder.number":          order.OrderNumber,
 		"purchaseOrder.orderDate":       formatOrgDate(order.OrderDate, org.DateFormat, orgLocation(org.Timezone)),
 		"purchaseOrder.expectedDate":    formatOptionalOrgDate(order.ExpectedDate, org.DateFormat, orgLocation(org.Timezone)),
@@ -144,13 +144,16 @@ func buildPurchaseOrderScalarPlaceholders(order PurchaseOrder, org Organization,
 
 		"vendor.name":        derefString(vendor.Name),
 		"vendor.vatin":       derefString(vendor.Vatin),
+		"vendor.taxIdLine":   counterpartyTaxIDLine(org, vendor.Vatin),
 		"vendor.email":       firstEmail(vendor.Emails),
 		"vendor.phone":       derefString(vendor.Phone),
+		"vendor.contactLine": joinNonEmpty(" | ", firstEmail(vendor.Emails), derefString(vendor.Phone)),
 		"vendor.street":      derefString(vendor.Street),
 		"vendor.houseNumber": derefString(vendor.HouseNumber),
 		"vendor.postalCode":  derefString(vendor.PostalCode),
 		"vendor.city":        derefString(vendor.City),
 	}
+	return addOrganizationLinePlaceholders(scalars, org)
 }
 
 // buildPurchaseOrderLineItemPlaceholders is the per-row namespace for the

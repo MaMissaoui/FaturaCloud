@@ -31,8 +31,8 @@ func buildInvoiceDefaultTemplate() {
 	f.SetCellStyle(sheet, "A1", "A1", styles.bold)
 	set("A2", "{{organization.street}} {{organization.houseNumber}}")
 	set("A3", "{{organization.postalCode}} {{organization.city}}")
-	set("A4", "Matricule fiscal: {{organization.vatin}}")
-	set("A5", "{{organization.email}} | {{organization.phone}}")
+	set("A4", "{{organization.taxIdLine}}")
+	set("A5", "{{organization.contactLine}}")
 
 	// Document title + metadata (top-right).
 	set("E1", "INVOICE")
@@ -48,7 +48,7 @@ func buildInvoiceDefaultTemplate() {
 	set("A8", "{{client.name}}")
 	set("A9", "{{client.addressLine}}")
 	set("A10", "{{client.postalCode}} {{client.city}}")
-	set("A11", "Matricule fiscal: {{client.vatin}}")
+	set("A11", "{{client.taxIdLine}}")
 
 	// Line item table header. Product (the SKU) and Description (the name)
 	// are two separate columns, mirroring the web app's line-items table —
@@ -108,21 +108,23 @@ func buildInvoiceDefaultTemplate() {
 
 	footerRow := totalsRow + 6
 	set("A"+strconv.Itoa(footerRow), "Payment terms: {{invoice.paymentTerms}}")
-	set("A"+strconv.Itoa(footerRow+1), "IBAN: {{organization.iban}} | Bank: {{organization.bankName}}")
-	// Tunisia invoice support: fiscalStampAmount is shown unconditionally,
-	// blank/zero value and all, the same convention as VAT/buyer reference
-	// above — this is now the ONLY place a fiscal-stamp org's stamp duty
-	// reaches the PDF (pdf-tunisia.tsx no longer renders once PDF always
-	// follows this template). Withholding tax is different: unlike the
-	// stamp (NOT NULL DEFAULT 0, always a real amount), rate/amount are
-	// nullable and blank for every organization that doesn't use the
-	// feature — virtually all of them — so building "Withholding tax (…): …"
-	// as static template text around two placeholders left a broken-looking
-	// "Withholding tax (): " on every invoice PDF this app generates. The
-	// whole line is one Go-computed placeholder instead (buildScalarPlaceholders
-	// in db/xlsx_export.go), blank entirely when unset rather than a label
-	// with nothing after it.
-	set("A"+strconv.Itoa(footerRow+2), "Fiscal stamp: {{invoice.fiscalStampAmount}}")
+	set("A"+strconv.Itoa(footerRow+1), "{{organization.bankLine}}")
+	// Tunisia invoice support: the fiscal stamp is a Go-computed whole line
+	// (invoice.fiscalStampLine), blank unless the organization enables the
+	// stamp or the invoice really carries one — fiscalStampEnabled is a
+	// frontend gate only, so a static "Fiscal stamp: {{amount}}" label printed
+	// "Fiscal stamp: 0.00 EUR" on every organization that doesn't use it
+	// (F209). It's the ONLY place a fiscal-stamp org's stamp duty reaches the
+	// PDF (pdf-tunisia.tsx no longer renders once PDF always follows this
+	// template). Withholding tax is the same shape: unlike the stamp (NOT NULL
+	// DEFAULT 0, always a real amount), rate/amount are nullable and blank for
+	// every organization that doesn't use the feature — virtually all of them
+	// — so "Withholding tax (…): …" as static template text around two
+	// placeholders left a broken-looking "Withholding tax (): " on every
+	// invoice PDF this app generates. The whole line is one Go-computed
+	// placeholder instead (buildScalarPlaceholders in db/xlsx_export.go),
+	// blank entirely when unset rather than a label with nothing after it.
+	set("A"+strconv.Itoa(footerRow+2), "{{invoice.fiscalStampLine}}")
 	set("A"+strconv.Itoa(footerRow+3), "{{invoice.withholdingTaxLine}}")
 	// The whole "Arrêtée la présente facture à la somme de …" sentence — blank
 	// unless the organization enables it in Formatting, so it costs nothing on
@@ -141,6 +143,12 @@ func buildInvoiceDefaultTemplate() {
 	applyFitToPageWidth(f, sheet)
 	applyRepeatingHeaderRows(f, sheet, headerRow)
 	applyPageFooter(f, sheet)
-	addAvailableFieldsSheet(f, invoiceFieldRefs)
+	addDefaultLayoutFieldsSheet(f, invoiceFieldRefs, map[string]fieldRef{
+		"{{organization.vatin}}":        {"Header", "{{organization.taxIdLine}}", "Seller tax id with the country's own label (Matricule fiscal / USt-IdNr. / N° TVA intracommunautaire / VAT ID), blank if unset"},
+		"{{organization.phone}}":        {"Header", "{{organization.contactLine}}", "Seller email and phone joined with \" | \", each blank one dropped"},
+		"{{client.vatin}}":              {"Header", "{{client.taxIdLine}}", "Customer tax id with the organization's country label (same term as organization.taxIdLine), blank if unset"},
+		"{{organization.iban}}":         {"Footer", "{{organization.bankLine}}", "\"IBAN: … | Bank: …\" — either part dropped when blank"},
+		"{{invoice.fiscalStampAmount}}": {"Footer", "{{invoice.fiscalStampLine}}", "\"Fiscal stamp: …\" (\"Timbre fiscal\" for a Tunisian organization), blank unless the stamp is enabled or non-zero"},
+	})
 	finalizeWorkbook(f, sheet, "db/templates/gen/invoice_default.xlsx")
 }

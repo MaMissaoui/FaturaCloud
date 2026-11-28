@@ -29,8 +29,8 @@ func buildPurchaseOrderDefaultTemplate() {
 	f.SetCellStyle(sheet, "A1", "A1", styles.bold)
 	set("A2", "{{organization.street}} {{organization.houseNumber}}")
 	set("A3", "{{organization.postalCode}} {{organization.city}}")
-	set("A4", "Matricule fiscal: {{organization.vatin}}")
-	set("A5", "{{organization.email}} | {{organization.phone}}")
+	set("A4", "{{organization.taxIdLine}}")
+	set("A5", "{{organization.contactLine}}")
 
 	// Document title + metadata (top-right).
 	set("E1", "PURCHASE ORDER")
@@ -46,7 +46,7 @@ func buildPurchaseOrderDefaultTemplate() {
 	set("A8", "{{vendor.name}}")
 	set("A9", "{{vendor.street}} {{vendor.houseNumber}}")
 	set("A10", "{{vendor.postalCode}} {{vendor.city}}")
-	set("A11", "Matricule fiscal: {{vendor.vatin}}")
+	set("A11", "{{vendor.taxIdLine}}")
 
 	// Line item table header. Product (SKU) and Description (name) are two
 	// separate columns, mirroring the web app's line-items table — see
@@ -112,6 +112,11 @@ func buildPurchaseOrderDefaultTemplate() {
 	applyFitToPageWidth(f, sheet)
 	applyRepeatingHeaderRows(f, sheet, headerRow)
 	applyPageFooter(f, sheet)
-	addAvailableFieldsSheet(f, purchaseOrderFieldRefs)
+	addDefaultLayoutFieldsSheet(f, purchaseOrderFieldRefs, map[string]fieldRef{
+		"{{organization.vatin}}": {"Header", "{{organization.taxIdLine}}", "Buyer tax id with the country's own label (Matricule fiscal / USt-IdNr. / N° TVA intracommunautaire / VAT ID), blank if unset"},
+		"{{organization.phone}}": {"Header", "{{organization.contactLine}}", "Buyer email and phone joined with \" | \", each blank one dropped"},
+		"{{vendor.vatin}}":       {"Header", "{{vendor.taxIdLine}}", "Vendor tax id with the organization's country label (same term as organization.taxIdLine), blank if unset"},
+		"{{vendor.phone}}":       {"Header", "{{vendor.contactLine}}", "Vendor email and phone joined with \" | \", each blank one dropped"},
+	})
 	finalizeWorkbook(f, sheet, "db/templates/gen/purchase_order_default.xlsx")
 }

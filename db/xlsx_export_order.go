@@ -95,7 +95,7 @@ func (d *Database) FetchOrderExportData(orderID string) (*Order, []OrderLineItem
 // order/organization/client values — see buildScalarPlaceholders in
 // xlsx_export.go for the invoice equivalent this mirrors.
 func buildOrderScalarPlaceholders(order Order, org Organization, client Client, currency string, subTotal, taxTotal, total int64) map[string]string {
-	return map[string]string{
+	scalars := map[string]string{
 		"order.number":          order.OrderNumber,
 		"order.orderDate":       formatOrgDate(order.OrderDate, org.DateFormat, orgLocation(org.Timezone)),
 		"order.deliveryDate":    formatOptionalOrgDate(order.DeliveryDate, org.DateFormat, orgLocation(org.Timezone)),
@@ -124,6 +124,7 @@ func buildOrderScalarPlaceholders(order Order, org Organization, client Client, 
 		"client.address":        derefString(client.Address),
 		"client.addressLine":    clientAddressLine(client),
 		"client.vatin":          derefString(client.Vatin),
+		"client.taxIdLine":      counterpartyTaxIDLine(org, client.Vatin),
 		"client.email":          firstEmail(client.Emails),
 		"client.phone":          derefString(client.Phone),
 		"client.phone2":         derefString(client.Phone2),
@@ -133,6 +134,7 @@ func buildOrderScalarPlaceholders(order Order, org Organization, client Client, 
 		"client.postalCode":     derefString(client.PostalCode),
 		"client.city":           derefString(client.City),
 	}
+	return addOrganizationLinePlaceholders(scalars, org)
 }
 
 // buildOrderLineItemPlaceholders is the per-row namespace for the repeated

@@ -27,8 +27,8 @@ func buildOrderDefaultTemplate() {
 	f.SetCellStyle(sheet, "A1", "A1", styles.bold)
 	set("A2", "{{organization.street}} {{organization.houseNumber}}")
 	set("A3", "{{organization.postalCode}} {{organization.city}}")
-	set("A4", "Matricule fiscal: {{organization.vatin}}")
-	set("A5", "{{organization.email}} | {{organization.phone}}")
+	set("A4", "{{organization.taxIdLine}}")
+	set("A5", "{{organization.contactLine}}")
 
 	// Document title + metadata (top-right).
 	set("E1", "ORDER CONFIRMATION")
@@ -44,7 +44,7 @@ func buildOrderDefaultTemplate() {
 	set("A8", "{{client.name}}")
 	set("A9", "{{client.addressLine}}")
 	set("A10", "{{client.postalCode}} {{client.city}}")
-	set("A11", "Matricule fiscal: {{client.vatin}}")
+	set("A11", "{{client.taxIdLine}}")
 
 	// Line item table header. Product (SKU) and Description (name) are two
 	// separate columns, mirroring the web app's line-items table — see
@@ -108,6 +108,10 @@ func buildOrderDefaultTemplate() {
 	applyFitToPageWidth(f, sheet)
 	applyRepeatingHeaderRows(f, sheet, headerRow)
 	applyPageFooter(f, sheet)
-	addAvailableFieldsSheet(f, orderFieldRefs)
+	addDefaultLayoutFieldsSheet(f, orderFieldRefs, map[string]fieldRef{
+		"{{organization.vatin}}": {"Header", "{{organization.taxIdLine}}", "Seller tax id with the country's own label (Matricule fiscal / USt-IdNr. / N° TVA intracommunautaire / VAT ID), blank if unset"},
+		"{{organization.phone}}": {"Header", "{{organization.contactLine}}", "Seller email and phone joined with \" | \", each blank one dropped"},
+		"{{client.vatin}}":       {"Header", "{{client.taxIdLine}}", "Customer tax id with the organization's country label (same term as organization.taxIdLine), blank if unset"},
+	})
 	finalizeWorkbook(f, sheet, "db/templates/gen/order_default.xlsx")
 }

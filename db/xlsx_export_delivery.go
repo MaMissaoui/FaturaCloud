@@ -83,7 +83,7 @@ func (d *Database) FetchDeliveryExportData(deliveryID string) (*OutboundDelivery
 // for delivery/organization/client values. No currency or money fields —
 // this document type never carries a price.
 func buildDeliveryScalarPlaceholders(delivery OutboundDelivery, org Organization, client Client) map[string]string {
-	return map[string]string{
+	scalars := map[string]string{
 		"delivery.number":          delivery.DeliveryNumber,
 		"delivery.date":            formatOrgDate(delivery.DeliveryDate, org.DateFormat, orgLocation(org.Timezone)),
 		"delivery.orderNumber":     derefString(delivery.OrderNumber),
@@ -108,6 +108,7 @@ func buildDeliveryScalarPlaceholders(delivery OutboundDelivery, org Organization
 		"client.address":        derefString(client.Address),
 		"client.addressLine":    clientAddressLine(client),
 		"client.vatin":          derefString(client.Vatin),
+		"client.taxIdLine":      counterpartyTaxIDLine(org, client.Vatin),
 		"client.email":          firstEmail(client.Emails),
 		"client.phone":          derefString(client.Phone),
 		"client.phone2":         derefString(client.Phone2),
@@ -117,6 +118,7 @@ func buildDeliveryScalarPlaceholders(delivery OutboundDelivery, org Organization
 		"client.postalCode":     derefString(client.PostalCode),
 		"client.city":           derefString(client.City),
 	}
+	return addOrganizationLinePlaceholders(scalars, org)
 }
 
 // buildDeliveryLineItemPlaceholders is the per-row namespace for the

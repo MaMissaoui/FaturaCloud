@@ -29,8 +29,8 @@ func buildInboundDeliveryDefaultTemplate() {
 	f.SetCellStyle(sheet, "A1", "A1", styles.bold)
 	set("A2", "{{vendor.street}} {{vendor.houseNumber}}")
 	set("A3", "{{vendor.postalCode}} {{vendor.city}}")
-	set("A4", "Matricule fiscal: {{vendor.vatin}}")
-	set("A5", "{{vendor.email}} | {{vendor.phone}}")
+	set("A4", "{{vendor.taxIdLine}}")
+	set("A5", "{{vendor.contactLine}}")
 
 	// Document title + metadata (top-right).
 	set("E1", "GOODS RECEIPT")
@@ -47,7 +47,7 @@ func buildInboundDeliveryDefaultTemplate() {
 	set("A8", "{{organization.name}}")
 	set("A9", "{{organization.street}} {{organization.houseNumber}}")
 	set("A10", "{{organization.postalCode}} {{organization.city}}")
-	set("A11", "Matricule fiscal: {{organization.vatin}}")
+	set("A11", "{{organization.taxIdLine}}")
 
 	// Line item table header. Product (SKU) and Description (name) are two
 	// separate columns, mirroring the web app's line-items table — see
@@ -91,6 +91,11 @@ func buildInboundDeliveryDefaultTemplate() {
 	applyFitToPageWidth(f, sheet)
 	applyRepeatingHeaderRows(f, sheet, headerRow)
 	applyPageFooter(f, sheet)
-	addAvailableFieldsSheet(f, inboundDeliveryFieldRefs)
+	addDefaultLayoutFieldsSheet(f, inboundDeliveryFieldRefs, map[string]fieldRef{
+		"{{organization.vatin}}": {"Header", "{{organization.taxIdLine}}", "Buyer tax id with the country's own label (Matricule fiscal / USt-IdNr. / N° TVA intracommunautaire / VAT ID), blank if unset"},
+		"{{organization.phone}}": {"Header", "{{organization.contactLine}}", "Buyer email and phone joined with \" | \", each blank one dropped"},
+		"{{vendor.vatin}}":       {"Header", "{{vendor.taxIdLine}}", "Vendor tax id with the organization's country label (same term as organization.taxIdLine), blank if unset"},
+		"{{vendor.phone}}":       {"Header", "{{vendor.contactLine}}", "Vendor email and phone joined with \" | \", each blank one dropped"},
+	})
 	finalizeWorkbook(f, sheet, "db/templates/gen/inbound_delivery_default.xlsx")
 }

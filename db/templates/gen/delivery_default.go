@@ -27,8 +27,8 @@ func buildDeliveryDefaultTemplate() {
 	f.SetCellStyle(sheet, "A1", "A1", styles.bold)
 	set("A2", "{{organization.street}} {{organization.houseNumber}}")
 	set("A3", "{{organization.postalCode}} {{organization.city}}")
-	set("A4", "Matricule fiscal: {{organization.vatin}}")
-	set("A5", "{{organization.email}} | {{organization.phone}}")
+	set("A4", "{{organization.taxIdLine}}")
+	set("A5", "{{organization.contactLine}}")
 
 	// Document title + metadata (top-right).
 	set("E1", "DELIVERY NOTE")
@@ -90,6 +90,9 @@ func buildDeliveryDefaultTemplate() {
 	applyFitToPageWidth(f, sheet)
 	applyRepeatingHeaderRows(f, sheet, headerRow)
 	applyPageFooter(f, sheet)
-	addAvailableFieldsSheet(f, deliveryFieldRefs)
+	addDefaultLayoutFieldsSheet(f, deliveryFieldRefs, map[string]fieldRef{
+		"{{organization.vatin}}": {"Header", "{{organization.taxIdLine}}", "Seller tax id with the country's own label (Matricule fiscal / USt-IdNr. / N° TVA intracommunautaire / VAT ID), blank if unset"},
+		"{{organization.phone}}": {"Header", "{{organization.contactLine}}", "Seller email and phone joined with \" | \", each blank one dropped"},
+	})
 	finalizeWorkbook(f, sheet, "db/templates/gen/delivery_default.xlsx")
 }
