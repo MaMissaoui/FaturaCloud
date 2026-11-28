@@ -69,3 +69,32 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
+
+  # A failed scheduled run only notified whoever last edited the cron, so
+  # v3.74.4's krb5/zstd findings sat red for six days (audit F207). Any red
+  # job opens an issue labelled `security`, or comments on the open one,
+  # which notifies the owner and stays visible until it's closed.
+  report:
+    needs: [go, npm, image]
+    if: failure()
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the security issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESULTS: "go: ${{ needs.go.result }}, npm: ${{ needs.npm.result }}, image: ${{ needs.image.result }}"
+        run: |
+          gh label create security --color B60205 --description "Security scan findings" 2>/dev/null || true
+          body="The daily security scan failed ($RESULTS): $RUN_URL
+
+          A red run is a security fix to ship the same day (CLAUDE.md, Dependencies). Close this issue once the fix is released and the scan is green."
+          number=$(gh issue list --label security --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "Security scan failed" --label security --body "$body"
+          fi
