@@ -1,4 +1,5 @@
 import { i18n } from "@lingui/core";
+import { t } from "@lingui/core/macro";
 
 export interface InvoiceFormatValidationResult {
   isValid: boolean;
@@ -18,7 +19,7 @@ export const validateInvoiceFormat = (format: string): InvoiceFormatValidationRe
 
   // Find all variables in the format
   const variablePattern = /\{([^}]+)\}/g;
-  const matches = format.match(variablePattern) || [];
+  const matches: string[] = format.match(variablePattern) || [];
 
   // Check for invalid variables
   for (const match of matches) {
@@ -28,6 +29,19 @@ export const validateInvoiceFormat = (format: string): InvoiceFormatValidationRe
         error: `Invalid variable: ${match}. Valid variables are: ${validVariables.join(", ")}`,
       };
     }
+  }
+
+  // F212: a format without a counter produces the same invoice number every
+  // time, so the server can only ever assign the first one (every later
+  // invoice, and every Cash Book sale, fails with "no free invoice number").
+  // The token is passed in rather than written literally: ICU MessageFormat
+  // would parse "{number}" as a placeholder (see document-number.ts).
+  const numberToken = "{number}";
+  if (!matches.includes(numberToken)) {
+    return {
+      isValid: false,
+      error: t`The invoice number format must contain ${numberToken}`,
+    };
   }
 
   return {

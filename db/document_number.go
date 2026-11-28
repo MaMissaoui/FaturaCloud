@@ -41,23 +41,31 @@ var documentNumberPlainTokens = map[string]bool{
 	"{year}": true, "{y}": true, "{month}": true, "{m}": true, "{day}": true, "{clientCode}": true,
 }
 
-// validateDocumentNumberFormat rejects a blank format or an unrecognized
-// {...} token, the same shape validateInvoiceNumberFormat (organization.go)
-// already established — kept as a separate function rather than a shared
-// call so invoice's error wording (which mentions "invoice number format"
-// specifically) doesn't have to become generic.
+// validateDocumentNumberFormat rejects a blank format, an unrecognized {...}
+// token, or a format with no counter — the same shape
+// validateInvoiceNumberFormat (organization.go) already established, kept as
+// a separate function rather than a shared call so invoice's error wording
+// (which mentions "invoice number format" specifically) doesn't have to
+// become generic. The counter check mirrors F212: a format with neither
+// {number} nor {number:N} repeats the same number, so every document after
+// the first fails at firstFreeDocumentNumber.
 func validateDocumentNumberFormat(format string) error {
 	if strings.TrimSpace(format) == "" {
 		return newValidationError("number format is required")
 	}
+	hasCounter := false
 	for _, tok := range documentNumberTokenPattern.FindAllString(format, -1) {
 		if documentNumberPlainTokens[tok] {
 			continue
 		}
 		if documentNumberPaddedTokenPattern.MatchString(tok) {
+			hasCounter = true
 			continue
 		}
 		return newValidationError("number format %q has an unrecognized variable %q", format, tok)
+	}
+	if !hasCounter {
+		return newValidationError("number format %q must contain {number} or {number:N}", format)
 	}
 	return nil
 }

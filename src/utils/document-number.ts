@@ -26,12 +26,30 @@ export const validateDocumentNumberFormat = (
   }
 
   const matches = format.match(/\{([^}]+)\}/g) || [];
+  let hasCounter = false;
   for (const match of matches) {
-    if (plainTokens.has(match) || paddedNumberToken.test(match)) continue;
+    if (paddedNumberToken.test(match)) {
+      hasCounter = true;
+      continue;
+    }
+    if (plainTokens.has(match)) continue;
     const validVariables = `{number}, {number:N}, ${Array.from(plainTokens).join(", ")}`;
     return {
       isValid: false,
       error: t`Invalid variable: ${match}. Valid variables are: ${validVariables}`,
+    };
+  }
+
+  // F212: without a counter the same number is generated every time, so every
+  // document after the first fails to find a free one. The tokens are passed
+  // in rather than written literally: ICU MessageFormat would parse
+  // "{number}" as a placeholder (audit F149, same trick as the Settings page).
+  if (!hasCounter) {
+    const numberToken = "{number}";
+    const paddedNumberTokenExample = "{number:N}";
+    return {
+      isValid: false,
+      error: t`The number format must contain ${numberToken} or ${paddedNumberTokenExample}`,
     };
   }
 

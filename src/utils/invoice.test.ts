@@ -13,8 +13,20 @@ describe("validateInvoiceFormat", () => {
     expect(result.error).toBeUndefined();
   });
 
-  it("accepts a format with no variables at all", () => {
-    expect(validateInvoiceFormat("INVOICE").isValid).toBe(true);
+  it("accepts a format with no date variables as long as it has the counter", () => {
+    expect(validateInvoiceFormat("#{number}").isValid).toBe(true);
+    expect(validateInvoiceFormat("INVOICE-{number}").isValid).toBe(true);
+  });
+
+  // F212: without a counter the same number is produced every time, so the
+  // server can only assign the first invoice (and every Cash Book sale after
+  // it fails with "no free invoice number").
+  it("rejects a format with no {number} counter", () => {
+    for (const format of ["FAC-{year}", "INVOICE", "INV-{year}-{clientCode}"]) {
+      const result = validateInvoiceFormat(format);
+      expect(result.isValid).toBe(false);
+      expect(result.error).toContain("{number}");
+    }
   });
 
   it("rejects an unknown variable and names it in the error", () => {

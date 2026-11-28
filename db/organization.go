@@ -131,18 +131,29 @@ var invoiceNumberFormatTokens = map[string]bool{
 	"{month}": true, "{m}": true, "{day}": true, "{clientCode}": true,
 }
 
-// validateInvoiceNumberFormat rejects an unrecognized {...} token. A nil
-// pointer (field omitted) passes through unchanged, same convention as
-// normalizeBrandColor above — this only validates a value the caller is
-// actually trying to set.
+// validateInvoiceNumberFormat rejects an unrecognized {...} token, and a
+// format that has no counter. A format without {number} produces the same
+// invoice number every time, so the first invoice succeeds and every later
+// one — including every Cash Book sale — stops at "no free invoice number
+// after 1000 tries" (audit F212). A nil pointer (field omitted) or "" (clear,
+// which falls back to DefaultInvoiceNumberFormat) passes through unchanged,
+// same convention as normalizeBrandColor above — this only validates a value
+// the caller is actually trying to set.
 func validateInvoiceNumberFormat(p *string) error {
-	if p == nil {
+	if p == nil || strings.TrimSpace(*p) == "" {
 		return nil
 	}
+	hasCounter := false
 	for _, tok := range invoiceNumberFormatTokenPattern.FindAllString(*p, -1) {
 		if !invoiceNumberFormatTokens[tok] {
 			return newValidationError("invoice number format %q has an unrecognized variable %q", *p, tok)
 		}
+		if tok == "{number}" {
+			hasCounter = true
+		}
+	}
+	if !hasCounter {
+		return newValidationError("invoice number format %q must contain {number}", *p)
 	}
 	return nil
 }

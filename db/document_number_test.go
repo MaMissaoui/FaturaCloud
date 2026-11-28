@@ -1,33 +1,46 @@
 package db
 
 import (
+	"strings"
 	"testing"
 	"time"
 )
 
+// F212: a format with no counter repeats the same number, so every document
+// after the first fails to find a free one.
 func TestValidateDocumentNumberFormat(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
-		format  string
-		wantErr bool
+		format      string
+		wantMessage string // "" means valid
 	}{
-		{"ORD-{number}", false},
-		{"ORD-{number:3}", false},
-		{"PO-{number:10}", false},
-		{"{year}-{month}-{day}-{number:4}-{clientCode}", false},
-		{"", true},
-		{"  ", true},
-		{"ORD-{NUMBER}", true},
-		{"ORD-{number:abc}", true},
-		{"ORD-{number:123}", true}, // 3-digit width not allowed (matches app's max)
+		{"ORD-{number}", ""},
+		{"ORD-{number:3}", ""},
+		{"PO-{number:10}", ""},
+		{"{year}-{number}", ""},
+		{"{year}-{month}-{day}-{number:4}-{clientCode}", ""},
+		{"", "number format is required"},
+		{"  ", "number format is required"},
+		{"ORD-{year}", "must contain {number} or {number:N}"},
+		{"{year}-{clientCode}", "must contain {number} or {number:N}"},
+		{"ORD-{NUMBER}", "unrecognized variable"},
+		{"ORD-{number:abc}", "unrecognized variable"},
+		{"ORD-{number:123}", "unrecognized variable"}, // 3-digit width not allowed (matches app's max)
 	}
 	for _, c := range cases {
 		err := validateDocumentNumberFormat(c.format)
-		if c.wantErr && err == nil {
-			t.Errorf("validateDocumentNumberFormat(%q): want error, got nil", c.format)
+		if c.wantMessage == "" {
+			if err != nil {
+				t.Errorf("validateDocumentNumberFormat(%q): want no error, got %v", c.format, err)
+			}
+			continue
 		}
-		if !c.wantErr && err != nil {
-			t.Errorf("validateDocumentNumberFormat(%q): want no error, got %v", c.format, err)
+		if err == nil {
+			t.Errorf("validateDocumentNumberFormat(%q): want error, got nil", c.format)
+			continue
+		}
+		if !strings.Contains(err.Error(), c.wantMessage) {
+			t.Errorf("validateDocumentNumberFormat(%q): error %q does not contain %q", c.format, err, c.wantMessage)
 		}
 	}
 }
@@ -84,6 +97,11 @@ func TestUpdateDocumentNumberSetting(t *testing.T) {
 	}
 	if _, err := d.UpdateDocumentNumberSetting(org.ID, "order", UpdateDocumentNumberSettingRequest{Format: "ORD-{nope}"}); err == nil {
 		t.Fatal("expected a validation error for an unrecognized token")
+	}
+	// F212: a counter-less format repeats one number and would 409 every
+	// document after the first.
+	if _, err := d.UpdateDocumentNumberSetting(org.ID, "order", UpdateDocumentNumberSettingRequest{Format: "ORD-{year}"}); err == nil {
+		t.Fatal("expected a validation error for a format with no counter")
 	}
 	neg := int64(-1)
 	if _, err := d.UpdateDocumentNumberSetting(org.ID, "order", UpdateDocumentNumberSettingRequest{Format: "ORD-{number:4}", Counter: &neg}); err == nil {
