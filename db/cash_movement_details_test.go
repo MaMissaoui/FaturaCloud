@@ -227,6 +227,166 @@ func TestGetCashMovementDetailsIncludesOutboundVendorPayment(t *testing.T) {
 	}
 }
 
+// TestGetCashMovementDetailsShowsForeignCurrencyOutboundInRegisterCurrency is
+// F213's outbound case: a USD bill paid from the register at 3.4 must show the
+// register line's functional-currency credit (340000), not the payment's own
+// 100000, so the row agrees with the day's Out total.
+func TestGetCashMovementDetailsShowsForeignCurrencyOutboundInRegisterCurrency(t *testing.T) {
+	t.Parallel()
+	d := newTestDB(t)
+	fx := newGLPostingTestFixture(t, d, "org-cash-movement-details-fx-out")
+	register := accountByCode(t, d, fx.orgID, "1010")
+
+	bill, err := d.CreateIncomingInvoice(CreateIncomingInvoiceRequest{
+		OrganizationID: fx.orgID, VendorID: fx.vendorID, VendorInvoiceNumber: "bill-usd-fx-out",
+		Date: fx.date, Currency: "USD", ExchangeRate: ptr(3.40),
+		SubTotal: 100000, TaxTotal: 0, Total: 100000,
+		LineItems: []CreateInvoiceLineItemRequest{{Quantity: 1, UnitPrice: 100000, ProductID: &fx.productID}},
+	})
+	if err != nil {
+		t.Fatalf("CreateIncomingInvoice: %v", err)
+	}
+	if _, err := d.UpdateIncomingInvoiceState(bill.ID, "approved"); err != nil {
+		t.Fatalf("UpdateIncomingInvoiceState(approved): %v", err)
+	}
+	if _, err := d.CreatePayment(CreatePaymentRequest{
+		OrganizationID: fx.orgID, Direction: "outbound", VendorID: &fx.vendorID,
+		BankAccountID: register.ID, Amount: 100000, Currency: "USD", ExchangeRate: ptr(3.40),
+		Date: fx.date, Method: "cash",
+		Applications: []CreatePaymentApplicationRequest{
+			{DocumentType: "incoming_invoice", DocumentID: bill.ID, Amount: 100000},
+		},
+	}); err != nil {
+		t.Fatalf("CreatePayment: %v", err)
+	}
+
+	details, err := d.GetCashMovementDetails(fx.orgID, register.ID, fx.date, fx.date)
+	if err != nil {
+		t.Fatalf("GetCashMovementDetails: %v", err)
+	}
+	var outSum int64
+	var vendorRow *CashMovementDetail
+	for i := range details {
+		if details[i].Direction == "out" {
+			outSum += details[i].Amount
+		}
+		if details[i].Kind == "vendor_payment" {
+			vendorRow = &details[i]
+		}
+	}
+	if vendorRow == nil {
+		t.Fatalf("details have no vendor_payment row: %+v", details)
+	}
+	if vendorRow.Amount != 340000 {
+		t.Fatalf("vendor payment row amount = %d, want 340000 (USD 100000 @ 3.4)", vendorRow.Amount)
+	}
+
+	daily, err := d.GetDailyCashMovements(fx.orgID, register.ID, fx.date, fx.date)
+	if err != nil {
+		t.Fatalf("GetDailyCashMovements: %v", err)
+	}
+	if len(daily) != 1 || daily[0].Out != outSum || daily[0].In != 0 {
+		t.Fatalf("daily in/out = %+v, details out sum = %d", daily, outSum)
+	}
+}
+
+// TestGetCashMovementDetailsShowsForeignCurrencyInboundInRegisterCurrency is
+// F213's inbound case: one USD payment at 3.4 applied to two invoices. Its
+// register debit (340000) is split across the two application rows in
+// proportion to what each applied, so they still add up to the day's In.
+func TestGetCashMovementDetailsShowsForeignCurrencyInboundInRegisterCurrency(t *testing.T) {
+	t.Parallel()
+	d := newTestDB(t)
+	fx := newGLPostingTestFixture(t, d, "org-cash-movement-details-fx-in")
+	register := accountByCode(t, d, fx.orgID, "1010")
+
+	invoice := func(number string, total int64) *Invoice {
+		t.Helper()
+		inv, err := d.CreateInvoice(CreateInvoiceRequest{
+			OrganizationID: fx.orgID, Number: number, ClientID: fx.clientID,
+			Date: fx.date, Currency: "USD", ExchangeRate: ptr(3.40),
+			SubTotal: total, TaxTotal: 0, Total: total,
+			LineItems: []CreateInvoiceLineItemRequest{{Quantity: 1, UnitPrice: float64(total), ProductID: &fx.productID}},
+		})
+		if err != nil {
+			t.Fatalf("CreateInvoice(%s): %v", number, err)
+		}
+		if _, err := d.UpdateInvoiceState(inv.ID, "sent"); err != nil {
+			t.Fatalf("UpdateInvoiceState(%s): %v", number, err)
+		}
+		return inv
+	}
+	first := invoice("inv-usd-1", 60000)
+	second := invoice("inv-usd-2", 40000)
+
+	if _, err := d.CreatePayment(CreatePaymentRequest{
+		OrganizationID: fx.orgID, Direction: "inbound", ClientID: &fx.clientID,
+		BankAccountID: register.ID, Amount: 100000, Currency: "USD", ExchangeRate: ptr(3.40),
+		Date: fx.date, Method: "cash",
+		Applications: []CreatePaymentApplicationRequest{
+			{DocumentType: "invoice", DocumentID: first.ID, Amount: 60000},
+			{DocumentType: "invoice", DocumentID: second.ID, Amount: 40000},
+		},
+	}); err != nil {
+		t.Fatalf("CreatePayment: %v", err)
+	}
+
+	details, err := d.GetCashMovementDetails(fx.orgID, register.ID, fx.date, fx.date)
+	if err != nil {
+		t.Fatalf("GetCashMovementDetails: %v", err)
+	}
+	amountByInvoice := map[string]int64{}
+	var inSum int64
+	for _, row := range details {
+		if row.Direction != "in" || row.InvoiceID == nil {
+			t.Fatalf("unexpected detail row: %+v", row)
+		}
+		amountByInvoice[*row.InvoiceID] = row.Amount
+		inSum += row.Amount
+	}
+	if got := amountByInvoice[first.ID]; got != 204000 {
+		t.Fatalf("first invoice row = %d, want 204000 (USD 60000 @ 3.4)", got)
+	}
+	if got := amountByInvoice[second.ID]; got != 136000 {
+		t.Fatalf("second invoice row = %d, want 136000 (USD 40000 @ 3.4)", got)
+	}
+
+	daily, err := d.GetDailyCashMovements(fx.orgID, register.ID, fx.date, fx.date)
+	if err != nil {
+		t.Fatalf("GetDailyCashMovements: %v", err)
+	}
+	if len(daily) != 1 || daily[0].In != inSum || daily[0].Out != 0 {
+		t.Fatalf("daily in/out = %+v, details in sum = %d", daily, inSum)
+	}
+}
+
+// splitRegisterCents must spread the register line exactly, with the whole
+// rounding residual on the last application, and leave an all-functional
+// payment's own amounts untouched.
+func TestSplitRegisterCents(t *testing.T) {
+	t.Parallel()
+	register := int64(100)
+	got := splitRegisterCents(&register, []int64{1, 1, 1})
+	if want := []int64{33, 33, 34}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("split = %v, want %v", got, want)
+	}
+	register = 340000
+	got = splitRegisterCents(&register, []int64{60000, 40000})
+	if want := []int64{204000, 136000}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("split = %v, want %v", got, want)
+	}
+	// Already the same currency: the applications add up to the line.
+	register = 1200
+	got = splitRegisterCents(&register, []int64{700, 500})
+	if want := []int64{700, 500}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("same-currency split = %v, want %v", got, want)
+	}
+	// No register line: fall back to the applications' own amounts.
+	if got := splitRegisterCents(nil, []int64{700, 500}); !reflect.DeepEqual(got, []int64{700, 500}) {
+		t.Fatalf("fallback split = %v, want [700 500]", got)
+	}
+}
+
 // TestGetCashMovementDetailsIncludesNonMidnightMovement is F100's
 // regression test: every caller passes the same UTC-midnight value as both
 // endpoints to mean "this whole day", but a withdrawal/sale is stamped at

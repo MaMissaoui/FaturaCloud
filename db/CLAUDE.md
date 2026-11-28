@@ -145,7 +145,7 @@ Loaded when working under `db/`. Project-wide invariants (cents, ids, dates, sta
 - `db/cash_movement.go` (`0080`): money leaving the register (bank deposit or expense), one Dr counter / Cr register entry. `counterAccountType` is checked against the account. There is no balance floor; an over-withdrawal shows, it isn't refused.
 - Reports:
   - `GetDailyCashMovements` buckets per line in Go (`strftime` can't follow DST). It builds one row per day, so a range over 10 years is a 409 (`maxDailyCashMovementSpanMs`, F190).
-  - `GetCashMovementDetails` takes `Kind` from the payment's position in the invoice's history, not its current state. Voided payments are excluded.
+  - `GetCashMovementDetails` takes `Kind` from the payment's position in the invoice's history, not its current state. Voided payments are excluded. A payment row's `Amount` is the payment's own line on the register in `journal_lines` (debit in, credit out — inbound split across its applications with the residual on the last), the same source `GetDailyCashMovements` sums, so the rows add up to the day's In/Out even for a foreign-currency payment (F213).
   - `db/loan_register.go` is the Go twin of `src/components/cash-book/loan-register-model.ts`. `LoanStaleAfterDays` (60) must equal the screen's `STALE_AFTER_DAYS`.
   - `GetLoanStatus` lists loans. A loan cleared by one invoice-level payment is a documented gap (`LoanStatusRow`).
 - The invoice number is the loan number. `Payment.InvoiceNumbers`/`Products`/`WholeInvoice` are filled by second queries in `GetPayments`. `GetPaymentInvoiceLines` (Sales and Cash Book only, F159) shares `allocateInvoiceLines`.
