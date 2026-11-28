@@ -68,8 +68,13 @@ const JournalEntries = () => {
     const s = Array.isArray(sorter) ? sorter[0] : sorter;
     const order = s?.order === "ascend" ? "asc" : s?.order === "descend" ? "desc" : undefined;
     const sort = order ? String(s.columnKey) : undefined;
-    // A new sort starts again from the first page.
-    const sortChanged = sort !== paging.sort || order !== paging.order;
+    // A new sort starts again from the first page. No sort picked yet shows
+    // as date, newest first (sortOrderFor), and antd reports that shown sort
+    // with every page click, so it counts as the current sort; otherwise the
+    // first page click reads as a sort change and lands back on page 1.
+    const currentSort = paging.order ? paging.sort : "date";
+    const currentOrder = paging.order ?? "desc";
+    const sortChanged = sort !== currentSort || order !== currentOrder;
     setPaging({
       page: sortChanged ? 1 : (pagination.current ?? 1),
       pageSize: pagination.pageSize ?? paging.pageSize,
