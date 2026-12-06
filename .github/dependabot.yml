@@ -17,8 +17,8 @@ updates:
     groups:
       base-images:
         patterns: ["*"]
-    # Node majors move by hand, LTS to LTS: Node 25 (non-LTS) dropped the
-    # bundled corepack the frontend stage needs, so its PR could never build.
+    # Node majors move by hand, LTS to LTS: odd majors never become LTS, and
+    # a semver-major PR would propose them (26 moved by hand on 2026-12-06).
     ignore:
       - dependency-name: node
         update-types: ["version-update:semver-major"]
