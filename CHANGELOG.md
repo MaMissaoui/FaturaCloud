@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.75.4] - 2026-12-06
+
+No migrations: the schema stays at `0111`, so rolling back to 3.75.3 only means switching the image tag. No change in the app's behavior.
+
+### Changed
+- The frontend is built on Node 26, the current LTS line, instead of Node 24. Node 26 ships no corepack, so the image build installs pnpm with npm at exactly package.json's `packageManager` pin (#619).
+- pnpm 12, the latest major. `pnpm-lock.yaml` now also records the pnpm version itself; no dependency changed (#620).
+
 ## [3.75.3] - 2026-12-06
 
 No migrations: the schema stays at `0111`, so rolling back to 3.75.2 only means switching the image tag.
