@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.75.3] - 2026-12-06
+
+No migrations: the schema stays at `0111`, so rolling back to 3.75.2 only means switching the image tag.
+
+### Security
+- The image ships Debian's OpenSSL 3.5.10, fixing two HIGH denial-of-service CVEs in its QUIC handling (CVE-2026-107494, CVE-2026-124709) that the daily image scan found in 3.75.1 and 3.75.2 (#611).
+
+### Fixed
+- Release builds reinstall the runtime image's OS packages instead of reusing them from the build cache. The cache kept the old package layer while the Dockerfile was unchanged, so a Debian security fix reached the image only when the base digest moved; that is why 3.75.2 still had OpenSSL 3.5.9 (#617).
+
 ## [3.75.2] - 2026-12-06
 
 No migrations: the schema stays at `0111`, so rolling back to 3.75.1 only means switching the image tag.
