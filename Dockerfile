@@ -15,30 +15,35 @@
 # and re-ran `pnpm install` on every release, and the fresh node_modules layer
 # then had to be compressed into the registry build cache again, ~10s of
 # install plus most of a ~30s cache export per platform. This stage drops only
-# "version" (packageManager, which corepack reads, stays), so the copy below
-# is byte-identical across releases and the install stays cached until a
-# dependency actually changes.
-FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS manifest
+# "version", so the copy below is byte-identical across releases and the
+# install stays cached until a dependency actually changes. It also writes
+# packageManager's pnpm spec to its own file, so the global pnpm install below
+# re-runs only when that pin moves, and refuses anything but `pnpm@x.y.z`
+# (a `+sha512…` suffix is stripped: npm can't install it).
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS manifest
 WORKDIR /app
 COPY package.json ./
-RUN node -e 'const fs = require("fs"); const p = JSON.parse(fs.readFileSync("package.json", "utf8")); delete p.version; fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n")'
+RUN node -e 'const fs = require("fs"); const p = JSON.parse(fs.readFileSync("package.json", "utf8")); delete p.version; fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n"); const m = /^(pnpm@\d+\.\d+\.\d+)(\+.*)?$/.exec(p.packageManager || ""); if (!m) throw new Error("packageManager must be pnpm@x.y.z, got " + p.packageManager); fs.writeFileSync("pnpm-spec", m[1] + "\n")'
 
 # ---- Stage 1: Build the React frontend ----
 # Pinned to the build host's own platform, not the target one: this stage's
 # output (static JS/CSS/HTML) is architecture-independent, so building it
 # under arm64 QEMU emulation on a multi-arch buildx run would just be a much
 # slower way to produce the exact same files.
-FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS frontend
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS frontend
 WORKDIR /app
 
-# corepack (bundled with Node up to 24 — Node 25 dropped it, which is why
-# this stays on the LTS line and Dependabot skips Node majors) reads package.json's own "packageManager"
-# pin and fetches that exact pnpm release — `npm install -g pnpm` instead
-# grabs pnpm's single-executable-application build, whose per-platform
-# @pnpm/exe.* native binary is an optionalDependency npm doesn't reliably
-# install (fails with "no @pnpm/exe.<platform> native binary was found for
-# this host" on some npm/arch combinations); corepack's shim has no such gap.
-RUN corepack enable
+# pnpm is installed with npm at exactly package.json's "packageManager" pin.
+# Node 25 and later ship no corepack, which this stage used up to Node 24.
+# Installing the pin keeps package.json the one place the version lives, with
+# no separately pinned bootstrap tool for Dependabot to miss. Checked
+# 2026-12-06 on node:26-alpine, arm64 and amd64: pnpm 11 is plain JS, and pnpm
+# 12's native binary comes from its @pnpm/exe.linux-*-musl optional
+# dependency. The arm64 failure that once pushed this to corepack ("no
+# @pnpm/exe.<platform> native binary was found") no longer happens.
+COPY --from=manifest /app/pnpm-spec ./
+RUN npm install -g --no-fund --no-audit --no-update-notifier "$(cat pnpm-spec)" \
+    && pnpm --version
 
 COPY --from=manifest /app/package.json ./
 COPY pnpm-lock.yaml pnpm-workspace.yaml ./
