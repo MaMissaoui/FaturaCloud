@@ -113,6 +113,13 @@ jobs:
           # as an "old version."
           cache-from: type=registry,ref=${{ env.IMAGE_NAME }}:buildcache-${{ env.PLATFORM_PAIR }}
           cache-to: type=registry,ref=${{ env.IMAGE_NAME }}:buildcache-${{ env.PLATFORM_PAIR }},mode=max,image-manifest=true,oci-mediatypes=true
+          # Never take the runtime stage from that cache. Its `apt-get upgrade`
+          # is how a release picks up Debian security fixes, but the cache
+          # keys the layer on the base digest and the RUN text only, so an
+          # unchanged Dockerfile reused the old layer: v3.75.2 reshipped
+          # OpenSSL 3.5.9 (#611). The frontend and Go stages stay cached; the
+          # runtime stage costs well under a minute on the native runners.
+          no-cache-filters: runtime
 
       - name: Export digest
         run: |

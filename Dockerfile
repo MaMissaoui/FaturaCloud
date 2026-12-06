@@ -104,7 +104,7 @@ RUN CGO_ENABLED=0 GOARCH=$TARGETARCH GOOS=linux go build -ldflags="-X main.versi
 # ~80MB on Alpine, almost entirely libreoffice-calc and its own
 # dependencies — accepted deliberately so PDF export actually works in the
 # shipped image instead of always 503ing.
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS runtime
 WORKDIR /app
 
 # --no-install-recommends keeps this to libreoffice-calc's own dependency
@@ -117,8 +117,11 @@ WORKDIR /app
 # Excel. fonts-dejavu-core covers the rest as a general-purpose fallback.
 # `upgrade` first: the digest pins the base's own packages to the day it was
 # published, so a Debian security fix (zlib CVE-2026-85091/76844 in v3.74.3)
-# otherwise waited for the next digest bump. The install below already takes
-# whatever the archive has today, so this costs no reproducibility.
+# otherwise waited for the next digest bump. This only works when the layer
+# actually runs: the release build's registry cache keys it on the digest and
+# this RUN line, so docker.yml passes `no-cache-filters: runtime` to rebuild
+# this stage on every tag. Without that, v3.75.2 reused the cached layer and
+# reshipped OpenSSL 3.5.9 (#611).
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends \

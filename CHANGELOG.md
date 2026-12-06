@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 No migrations: the schema stays at `0111`, so rolling back to 3.75.1 only means switching the image tag.
 
 ### Security
-- The image is rebuilt with Debian's OpenSSL 3.5.10, fixing two HIGH denial-of-service CVEs in its QUIC handling (CVE-2026-107494, CVE-2026-124709) that the daily image scan found in 3.75.1 (#611).
+- **Not fixed in this release:** it was meant to ship Debian's OpenSSL 3.5.10 for two HIGH denial-of-service CVEs (CVE-2026-107494, CVE-2026-124709, #611), but the release build reused a cached OS-package layer and the image still has 3.5.9. Deploy 3.75.3 instead.
 - `minimatch` 11.0.10 in the build tooling (GHSA-3924-r96c-gp9w, low, dev-only) (#614).
 
 ### Changed
