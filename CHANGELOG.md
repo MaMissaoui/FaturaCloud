@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.75.2] - 2026-12-06
+
+No migrations: the schema stays at `0111`, so rolling back to 3.75.1 only means switching the image tag.
+
+### Security
+- The image is rebuilt with Debian's OpenSSL 3.5.10, fixing two HIGH denial-of-service CVEs in its QUIC handling (CVE-2026-107494, CVE-2026-124709) that the daily image scan found in 3.75.1 (#611).
+- `minimatch` 11.0.10 in the build tooling (GHSA-3924-r96c-gp9w, low, dev-only) (#614).
+
+### Changed
+- Go dependencies at their latest releases: `golang-jwt/jwt` 5.4.0, `modernc.org/sqlite` 1.64.0, `go-oidc` 3.22.0, `x/crypto` 0.60.0 (#612, #615).
+- npm dependencies at their latest minor and patch releases, pnpm 11.29.0, a refreshed `node:24-alpine` build image and `actions/setup-node` 7.2.0 (#613, #614, #615).
+
 ## [3.75.1] - 2026-11-28
 
 No migrations: the schema stays at `0111`, so rolling back to 3.75.0 only means switching the image tag.
