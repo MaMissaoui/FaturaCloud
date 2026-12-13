@@ -1,6 +1,6 @@
 module github.com/MaMissaoui/fatura-cloud
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/coreos/go-oidc/v3 v3.22.0
@@ -10,9 +10,9 @@ require (
 	github.com/jmoiron/sqlx v1.4.0
 	github.com/matoous/go-nanoid/v2 v2.1.0
 	github.com/xuri/excelize/v2 v2.11.1
-	golang.org/x/crypto v0.60.0
+	golang.org/x/crypto v0.61.0
 	golang.org/x/oauth2 v0.38.0
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 	modernc.org/sqlite v1.64.0
 )
 
@@ -27,8 +27,8 @@ require (
 	github.com/tiendc/go-deepcopy v1.7.2 // indirect
 	github.com/xuri/efp v0.0.3-0.20260924042702-217b81952dec // indirect
 	github.com/xuri/nfp v0.0.2-0.20250530014748-2ddeb826f9a9 // indirect
-	golang.org/x/net v0.63.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	modernc.org/libc v1.83.0 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.1 // indirect
