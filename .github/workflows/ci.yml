@@ -62,6 +62,24 @@ jobs:
             exit 1
           fi
 
+      # modernc.org/sqlite is transpiled against one exact modernc.org/libc
+      # and asks consumers to use that same version ("Fragile
+      # modernc.org/libc dependency" in its doc.go). Dependabot had moved
+      # libc three minors ahead of it. This compares the resolved libc with
+      # the one sqlite's own go.mod names, so a bump of either that splits
+      # them fails here, on the PR that makes it.
+      - name: libc matches the version sqlite requires
+        run: |
+          go mod download modernc.org/sqlite
+          want=$(go mod edit -json "$(go list -m -f '{{.GoMod}}' modernc.org/sqlite)" \
+            | jq -r '.Require[] | select(.Path == "modernc.org/libc") | .Version')
+          got=$(go list -m -f '{{.Version}}' modernc.org/libc)
+          echo "sqlite requires libc $want, go.mod resolves $got"
+          if [ -z "$want" ] || [ "$got" != "$want" ]; then
+            echo "::error::modernc.org/libc is $got but modernc.org/sqlite requires ${want:-<not found>}; run: go get modernc.org/libc@$want && go mod tidy"
+            exit 1
+          fi
+
       - name: Vet
         run: go vet ./...
 
