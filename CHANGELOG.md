@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.75.6] - 2026-12-13
+
+No migrations: the schema stays at `0111`, so rolling back to 3.75.5 only means switching the image tag.
+
+### Security
+- The image ships Debian's fixed GStreamer base plugins (1.26.2-1+deb13u3, DSA-6708-1), a LibreOffice dependency: CVE-2026-119729, CVE-2026-119842, CVE-2026-125040, CVE-2026-125712 and CVE-2026-85150, flaws in its media and subtitle parsers.
+
 ### Fixed
 - `modernc.org/libc` goes back from 1.83.0 to 1.80.1, the exact version the SQLite driver is built against and requires. Dependabot had moved it ahead on its own; it no longer proposes libc updates, and CI fails if the two versions differ.
 
