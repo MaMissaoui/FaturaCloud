@@ -24,8 +24,8 @@
     "@lingui/core": "^6.12.0",
     "@lingui/react": "^6.12.0",
     "@react-pdf/renderer": "4.9.2",
-    "@sentry/react": "^11.23.0",
-    "antd": "6.7.2",
+    "@sentry/react": "^11.25.0",
+    "antd": "6.7.3",
     "dayjs": "^1.11.23",
     "decimal.js": "^10.6.0",
     "jotai": "3.1.0",
@@ -34,7 +34,7 @@
     "path-to-regexp": "9.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.3"
+    "react-router": "^8.5.4"
   },
   "devDependencies": {
     "@babel/core": "^8.1.5",
@@ -43,7 +43,7 @@
     "@lingui/conf": "^6.12.0",
     "@lingui/vite-plugin": "^6.12.0",
     "@rolldown/plugin-babel": "^0.3.2",
-    "@sentry/vite-plugin": "^11.23.0",
+    "@sentry/vite-plugin": "^11.25.0",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/lodash": "^4.17.28",
@@ -54,12 +54,12 @@
     "jotai-babel": "^0.3.0",
     "jotai-devtools": "0.15.1",
     "jsdom": "31.0.1",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
-    "sass": "1.108.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "sass": "1.109.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }
