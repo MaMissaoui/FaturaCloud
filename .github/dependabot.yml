@@ -42,6 +42,16 @@ updates:
     groups:
       go-minor-and-patch:
         update-types: ["minor", "patch"]
+    # modernc.org/sqlite needs the exact libc its own go.mod names, so libc
+    # moves only with a sqlite bump, which raises it by itself (ci.yml checks
+    # that the two match). update-types limits this to version updates: a
+    # security advisory for libc still opens a PR.
+    ignore:
+      - dependency-name: modernc.org/libc
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
     open-pull-requests-limit: 5
 
   - package-ecosystem: npm

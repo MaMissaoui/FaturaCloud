@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `modernc.org/libc` goes back from 1.83.0 to 1.80.1, the exact version the SQLite driver is built against and requires. Dependabot had moved it ahead on its own; it no longer proposes libc updates, and CI fails if the two versions differ.
+
 ## [3.75.5] - 2026-12-13
 
 No migrations: the schema stays at `0111`, so rolling back to 3.75.4 only means switching the image tag.
