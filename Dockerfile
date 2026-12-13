@@ -20,7 +20,7 @@
 # packageManager's pnpm spec to its own file, so the global pnpm install below
 # re-runs only when that pin moves, and refuses anything but `pnpm@x.y.z`
 # (a `+sha512…` suffix is stripped: npm can't install it).
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS manifest
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS manifest
 WORKDIR /app
 COPY package.json ./
 RUN node -e 'const fs = require("fs"); const p = JSON.parse(fs.readFileSync("package.json", "utf8")); delete p.version; fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n"); const m = /^(pnpm@\d+\.\d+\.\d+)(\+.*)?$/.exec(p.packageManager || ""); if (!m) throw new Error("packageManager must be pnpm@x.y.z, got " + p.packageManager); fs.writeFileSync("pnpm-spec", m[1] + "\n")'
@@ -30,7 +30,7 @@ RUN node -e 'const fs = require("fs"); const p = JSON.parse(fs.readFileSync("pac
 # output (static JS/CSS/HTML) is architecture-independent, so building it
 # under arm64 QEMU emulation on a multi-arch buildx run would just be a much
 # slower way to produce the exact same files.
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS frontend
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS frontend
 WORKDIR /app
 
 # pnpm is installed with npm at exactly package.json's "packageManager" pin.
@@ -77,7 +77,7 @@ RUN --mount=type=secret,id=sentry_auth_token \
 # mattn/go-sqlite3, and this app uses modernc.org/sqlite (pure Go, no cgo)
 # instead — see db/db.go. With CGO_ENABLED=0, `go build` cross-compiles for
 # TARGETARCH natively, no QEMU emulation needed here either.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS backend
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS backend
 WORKDIR /app
 
 COPY go.mod go.sum ./

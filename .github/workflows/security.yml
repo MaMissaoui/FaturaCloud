@@ -65,7 +65,7 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: ghcr.io/mamissaoui/fatura-cloud:latest
-          version: v0.76.2
+          version: v0.77.0
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- The server is built with Go 1.27.5 instead of 1.27.4, fixing six denial-of-service and connection-handling CVEs in the standard library that the server's code reaches: GO-2026-7037 and GO-2026-7039 (multipart uploads), GO-2026-7038 (JSON decoding), GO-2026-7049, GO-2026-7051 and GO-2026-7052 (`net/http`). `golang.org/x/net` 0.65.0 carries the same fixes for the last two.
+- The image ships Debian's fixed glibc (2.41-12+deb13u6, CVE-2026-136270) and D-Bus library (1.16.6, CVE-2026-143951), two HIGH local privilege escalations found by the daily image scan (#622).
+
+### Changed
+- `golang.org/x/crypto` 0.61.0, `x/text` 0.45.0 and `x/sys` 0.51.0, a refreshed `node:26-alpine` build image, and Trivy 0.77.0 in the daily scan.
+
 ## [3.75.4] - 2026-12-06
 
 No migrations: the schema stays at `0111`, so rolling back to 3.75.3 only means switching the image tag. No change in the app's behavior.
